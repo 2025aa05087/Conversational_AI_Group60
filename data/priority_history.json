@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "HIST-DEMO-001",
+    "defect_id": "DEF-DEMO-006",
+    "old_priority": "High",
+    "new_priority": "Urgent",
+    "reason": "Demo history: priority raised after the sample record was flagged for prompt specialist review. This is illustrative workflow data, not a real risk determination.",
+    "changed_by": "Demo Conservation Officer",
+    "changed_at": "2026-10-16T12:00:00+05:30"
+  },
+  {
+    "id": "HIST-DEMO-002",
+    "defect_id": "DEF-DEMO-003",
+    "old_priority": "Medium",
+    "new_priority": "High",
+    "reason": "Demo history: priority increased in the sample workflow to illustrate recording the rationale for a change. No actual site risk has been assessed.",
+    "changed_by": "Demo Conservation Officer",
+    "changed_at": "2026-10-16T12:10:00+05:30"
+  }
+]

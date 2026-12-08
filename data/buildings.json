@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "BLD-DEMO-001",
+    "name": "Old City Merchant Haveli (Demo)",
+    "location": "Shah Ali Banda, Hyderabad, Telangana, India",
+    "description": "Fictional demonstration property representing a traditional courtyard residence in Hyderabad's Old City. All inspection findings in this sample are illustrative.",
+    "created_at": "2026-10-02T09:00:00+05:30"
+  },
+  {
+    "id": "BLD-DEMO-002",
+    "name": "Deccan Civic Hall (Demo)",
+    "location": "Koti, Hyderabad, Telangana, India",
+    "description": "Fictional demonstration public building used to show how inspection records can be organised by architectural zone. Not a real condition survey.",
+    "created_at": "2026-10-05T10:30:00+05:30"
+  },
+  {
+    "id": "BLD-DEMO-003",
+    "name": "Garden Pavilion (Demo)",
+    "location": "Purani Haveli area, Hyderabad, Telangana, India",
+    "description": "Fictional demonstration pavilion with masonry and timber elements. Sample observations are synthetic and must not be treated as verified defects.",
+    "created_at": "2026-10-11T11:15:00+05:30"
+  }
+]

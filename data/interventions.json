@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "INT-DEMO-001",
+    "name": "Specialist crack monitoring (sample)",
+    "suitable_for": "Wall crack",
+    "description": "Illustrative scope: photograph and measure the crack at repeat intervals, record changes, and refer any progression for assessment by a qualified conservation engineer. This is a demo catalogue entry, not an approved treatment.",
+    "approval_reference": "DEMO ONLY — not an approval",
+    "created_at": "2026-10-12T09:00:00+05:30"
+  },
+  {
+    "id": "INT-DEMO-002",
+    "name": "Moisture source investigation (sample)",
+    "suitable_for": "Water ingress / leakage",
+    "description": "Illustrative scope: trace likely water entry paths, inspect rainwater disposal and document moisture patterns before specifying repairs. Demo only; no work authorization is implied.",
+    "approval_reference": "DEMO ONLY — not an approval",
+    "created_at": "2026-10-12T09:10:00+05:30"
+  },
+  {
+    "id": "INT-DEMO-003",
+    "name": "Stone condition assessment (sample)",
+    "suitable_for": "Stone deterioration",
+    "description": "Illustrative scope: map areas of erosion, scaling or loss and obtain specialist advice on compatible conservation methods. No cleaning, coating or replacement is prescribed by this sample.",
+    "approval_reference": "DEMO ONLY — not an approval",
+    "created_at": "2026-10-12T09:20:00+05:30"
+  },
+  {
+    "id": "INT-DEMO-004",
+    "name": "Roof and rainwater survey (sample)",
+    "suitable_for": "Roof damage",
+    "description": "Illustrative scope: inspect roof covering, drainage routes and visible timber supports; document findings for review by the project team. Demo only; not an approved repair specification.",
+    "approval_reference": "DEMO ONLY — not an approval",
+    "created_at": "2026-10-12T09:30:00+05:30"
+  },
+  {
+    "id": "INT-DEMO-005",
+    "name": "Timber condition assessment (sample)",
+    "suitable_for": "Timber decay",
+    "description": "Illustrative scope: record affected timber locations and visible signs of moisture or biological deterioration, then seek assessment from a suitably qualified specialist.",
+    "approval_reference": "DEMO ONLY — not an approval",
+    "created_at": "2026-10-12T09:40:00+05:30"
+  },
+  {
+    "id": "INT-DEMO-006",
+    "name": "Foundation movement review (sample)",
+    "suitable_for": "Foundation movement",
+    "description": "Illustrative scope: document crack patterns and levels and refer suspected movement for professional structural assessment. This entry does not diagnose the cause or authorize intervention.",
+    "approval_reference": "DEMO ONLY — not an approval",
+    "created_at": "2026-10-12T09:50:00+05:30"
+  }
+]

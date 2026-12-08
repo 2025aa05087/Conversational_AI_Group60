@@ -1,9 +1,31 @@
 {% extends "base.html" %}
 {% block title %}Overview · Heritage Conservation{% endblock %}
 {% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">PHASE 1 WORKSPACE</p><h1>Conservation overview</h1>
+  <p class="muted">Track buildings, inspection zones, defects and repair priorities.</p></div>
+  <a class="button" href="{{ url_for('buildings_page') }}">+ Register building</a>
+</div>
+<section class="stats">
+  <div class="stat"><span>Buildings</span><strong>{{ buildings|length }}</strong></div>
+  <div class="stat"><span>Zones</span><strong>{{ zones|length }}</strong></div>
+  <div class="stat"><span>Recorded defects</span><strong>{{ defects|length }}</strong></div>
+  <div class="stat"><span>High / urgent</span><strong>{{ high + urgent }}</strong></div>
+</section>
 <section class="panel">
-  <p class="eyebrow">PHASE 1</p>
-  <h1>Heritage Conservation</h1>
-  <p class="muted">The application foundation is ready. Record management features will be added next.</p>
+  <div class="section-head"><h2>Registered buildings</h2><a href="{{ url_for('buildings_page') }}">Manage buildings →</a></div>
+  {% if buildings %}
+  <div class="table-wrap"><table><thead><tr><th>Building</th><th>Location</th><th>Created</th><th></th></tr></thead><tbody>
+  {% for b in buildings %}<tr><td><strong>{{ b.name }}</strong><small>{{ b.id }}</small></td><td>{{ b.location }}</td><td>{{ b.created_at|pretty_date }}</td><td><a href="{{ url_for('building_detail', building_id=b.id) }}">Open →</a></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="empty">No buildings registered yet. Start by adding a heritage building.</p>{% endif %}
+</section>
+<section class="panel">
+  <div class="section-head"><h2>Recent defects</h2></div>
+  {% if defects %}
+  <div class="table-wrap"><table><thead><tr><th>Defect</th><th>Severity</th><th>Priority</th><th>Status</th></tr></thead><tbody>
+  {% for d in defects|reverse %}<tr><td><strong>{{ d.title }}</strong><small>{{ d.id }} · {{ d.defect_type }}</small></td><td>{{ d.severity }}</td><td><span class="pill {{ d.priority|lower }}">{{ d.priority }}</span></td><td>{{ d.status }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="empty">Defects recorded against your buildings will appear here.</p>{% endif %}
 </section>
 {% endblock %}

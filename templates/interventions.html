@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Interventions · Heritage Conservation{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CONSERVATION CATALOGUE</p><h1>Approved interventions</h1><p class="muted">Maintain the list of interventions authorised for use by your project or conservation authority.</p></div></div>
+<div class="two-col">
+<section class="panel">
+<h2>Add an intervention</h2>
+<form method="post" class="stack">
+<label>Intervention name<input name="name" required placeholder="e.g. Specialist crack assessment"></label>
+<label>Applicable defect type<input name="suitable_for" required placeholder="e.g. Wall crack"></label>
+<label>Description<textarea name="description" rows="3" required placeholder="Describe the approved scope or treatment."></textarea></label>
+<label>Approval reference<input name="approval_reference" placeholder="Guideline / approval ID (if available)"></label>
+<button class="button" type="submit">Add intervention</button>
+</form>
+</section>
+<section class="panel">
+<h2>Catalogue entries</h2>
+{% if interventions %}
+{% for it in interventions %}
+<div class="history-row"><strong>{{ it.name }}</strong><small>For: {{ it.suitable_for }} · {{ it.id }}</small><p>{{ it.description }}</p>{% if it.approval_reference %}<small>Reference: {{ it.approval_reference }}</small>{% endif %}</div>
+{% endfor %}
+{% else %}<p class="empty">No interventions added yet.</p>{% endif %}
+</section>
+</div>
+<p class="note"><strong>Important:</strong> Add only interventions approved by the relevant conservation authority or project team. The sample catalogue should not be treated as engineering advice.</p>
+{% endblock %}

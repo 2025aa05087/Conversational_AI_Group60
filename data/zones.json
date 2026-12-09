@@ -1,0 +1,65 @@
+[
+  {
+    "id": "ZON-DEMO-001",
+    "building_id": "BLD-DEMO-001",
+    "name": "Street-facing facade",
+    "description": "External lime-plastered facade and openings.",
+    "created_at": "2026-10-02T09:20:00+05:30"
+  },
+  {
+    "id": "ZON-DEMO-002",
+    "building_id": "BLD-DEMO-001",
+    "name": "Central courtyard",
+    "description": "Courtyard floor, drainage edges and surrounding walls.",
+    "created_at": "2026-10-02T09:25:00+05:30"
+  },
+  {
+    "id": "ZON-DEMO-003",
+    "building_id": "BLD-DEMO-001",
+    "name": "Timber roof structure",
+    "description": "Accessible roof-level timber members and covering.",
+    "created_at": "2026-10-02T09:30:00+05:30"
+  },
+  {
+    "id": "ZON-DEMO-004",
+    "building_id": "BLD-DEMO-002",
+    "name": "Main entrance and portico",
+    "description": "Entrance steps, columns and projecting canopy.",
+    "created_at": "2026-10-05T10:45:00+05:30"
+  },
+  {
+    "id": "ZON-DEMO-005",
+    "building_id": "BLD-DEMO-002",
+    "name": "North hall",
+    "description": "Interior masonry walls and ceiling.",
+    "created_at": "2026-10-05T10:50:00+05:30"
+  },
+  {
+    "id": "ZON-DEMO-006",
+    "building_id": "BLD-DEMO-002",
+    "name": "Terrace and parapet",
+    "description": "Terrace surface, rainwater outlets and parapet wall.",
+    "created_at": "2026-10-05T10:55:00+05:30"
+  },
+  {
+    "id": "ZON-DEMO-007",
+    "building_id": "BLD-DEMO-003",
+    "name": "Garden-side wall",
+    "description": "Exposed masonry wall facing the landscaped area.",
+    "created_at": "2026-10-11T11:30:00+05:30"
+  },
+  {
+    "id": "ZON-DEMO-008",
+    "building_id": "BLD-DEMO-003",
+    "name": "Pavilion roof",
+    "description": "Roof covering and supporting timber elements.",
+    "created_at": "2026-10-11T11:35:00+05:30"
+  },
+  {
+    "id": "ZON-DEMO-009",
+    "building_id": "BLD-DEMO-003",
+    "name": "Stone platform",
+    "description": "Raised stone platform and perimeter joints.",
+    "created_at": "2026-10-11T11:40:00+05:30"
+  }
+]

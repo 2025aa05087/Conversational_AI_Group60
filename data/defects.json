@@ -1,0 +1,143 @@
+[
+  {
+    "id": "DEF-DEMO-001",
+    "zone_id": "ZON-DEMO-001",
+    "title": "Fine stepped crack near upper window",
+    "defect_type": "Wall crack",
+    "description": "Illustrative observation: a fine stepped crack is visible in the plaster above the eastern window opening. Extent and activity have not been verified; monitor and obtain specialist review if this were a real site.",
+    "severity": "Moderate",
+    "priority": "Medium",
+    "status": "Under Review",
+    "intervention_ids": [
+      "INT-DEMO-001"
+    ],
+    "created_at": "2026-10-14T10:00:00+05:30"
+  },
+  {
+    "id": "DEF-DEMO-002",
+    "zone_id": "ZON-DEMO-001",
+    "title": "Loss of lime plaster at plinth",
+    "defect_type": "Stone deterioration",
+    "description": "Illustrative observation: localised plaster loss exposes masonry near the base of the facade. The underlying material condition would need to be assessed before selecting a compatible repair.",
+    "severity": "Moderate",
+    "priority": "Low",
+    "status": "Open",
+    "intervention_ids": [
+      "INT-DEMO-003"
+    ],
+    "created_at": "2026-10-14T10:20:00+05:30"
+  },
+  {
+    "id": "DEF-DEMO-003",
+    "zone_id": "ZON-DEMO-002",
+    "title": "Damp patch beside courtyard drain",
+    "defect_type": "Water ingress / leakage",
+    "description": "Illustrative observation: a damp patch is shown beside the courtyard drainage edge. The source is unknown; check drainage, surface falls and adjacent water services before proposing work.",
+    "severity": "High",
+    "priority": "High",
+    "status": "Under Review",
+    "intervention_ids": [
+      "INT-DEMO-002"
+    ],
+    "created_at": "2026-10-14T10:40:00+05:30"
+  },
+  {
+    "id": "DEF-DEMO-004",
+    "zone_id": "ZON-DEMO-003",
+    "title": "Discoloured timber at roof joint",
+    "defect_type": "Timber decay",
+    "description": "Illustrative observation: dark staining is visible at one timber-to-timber joint. This may indicate past or ongoing moisture exposure; the member's condition has not been tested.",
+    "severity": "High",
+    "priority": "High",
+    "status": "Open",
+    "intervention_ids": [
+      "INT-DEMO-005"
+    ],
+    "created_at": "2026-10-14T11:00:00+05:30"
+  },
+  {
+    "id": "DEF-DEMO-005",
+    "zone_id": "ZON-DEMO-004",
+    "title": "Cracked stone at entrance step",
+    "defect_type": "Stone deterioration",
+    "description": "Illustrative observation: one entrance step has a visible edge fracture and surface wear. Record dimensions and check stability before determining whether any conservation action is appropriate.",
+    "severity": "Moderate",
+    "priority": "Medium",
+    "status": "Open",
+    "intervention_ids": [
+      "INT-DEMO-003"
+    ],
+    "created_at": "2026-10-15T09:30:00+05:30"
+  },
+  {
+    "id": "DEF-DEMO-006",
+    "zone_id": "ZON-DEMO-005",
+    "title": "Ceiling crack near cornice",
+    "defect_type": "Ceiling crack",
+    "description": "Illustrative observation: a narrow crack follows part of the ceiling junction near the cornice. Its extent and cause are unknown and would require inspection above the ceiling if accessible.",
+    "severity": "High",
+    "priority": "Urgent",
+    "status": "Under Review",
+    "intervention_ids": [
+      "INT-DEMO-001"
+    ],
+    "created_at": "2026-10-15T10:00:00+05:30"
+  },
+  {
+    "id": "DEF-DEMO-007",
+    "zone_id": "ZON-DEMO-006",
+    "title": "Water staining below terrace outlet",
+    "defect_type": "Water ingress / leakage",
+    "description": "Illustrative observation: staining is shown below a terrace rainwater outlet. Inspect outlet connections and discharge route to establish whether water is entering the fabric.",
+    "severity": "Moderate",
+    "priority": "Medium",
+    "status": "In Progress",
+    "intervention_ids": [
+      "INT-DEMO-002",
+      "INT-DEMO-004"
+    ],
+    "created_at": "2026-10-15T10:30:00+05:30"
+  },
+  {
+    "id": "DEF-DEMO-008",
+    "zone_id": "ZON-DEMO-007",
+    "title": "Open joint in garden-side masonry",
+    "defect_type": "Wall crack",
+    "description": "Illustrative observation: a narrow open joint is visible between masonry units. The record is intended to demonstrate defect mapping; it is not a diagnosis of structural movement.",
+    "severity": "Low",
+    "priority": "Low",
+    "status": "Open",
+    "intervention_ids": [
+      "INT-DEMO-001"
+    ],
+    "created_at": "2026-10-16T09:00:00+05:30"
+  },
+  {
+    "id": "DEF-DEMO-009",
+    "zone_id": "ZON-DEMO-008",
+    "title": "Displaced roof tile near eaves",
+    "defect_type": "Roof damage",
+    "description": "Illustrative observation: one roof tile is shown as displaced near the eaves. A real inspection should establish safe access, extent and any associated water entry.",
+    "severity": "High",
+    "priority": "High",
+    "status": "In Progress",
+    "intervention_ids": [
+      "INT-DEMO-004"
+    ],
+    "created_at": "2026-10-16T09:30:00+05:30"
+  },
+  {
+    "id": "DEF-DEMO-010",
+    "zone_id": "ZON-DEMO-009",
+    "title": "Surface scaling on stone platform",
+    "defect_type": "Stone deterioration",
+    "description": "Illustrative observation: localised scaling is visible along the platform edge. Record the affected area and seek material-specific conservation advice before any treatment.",
+    "severity": "Moderate",
+    "priority": "Medium",
+    "status": "Open",
+    "intervention_ids": [
+      "INT-DEMO-003"
+    ],
+    "created_at": "2026-10-16T10:00:00+05:30"
+  }
+]

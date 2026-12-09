@@ -9,10 +9,22 @@
 <body>
 <header class="topbar">
   <a class="brand" href="{{ url_for('dashboard') }}">Heritage Conservation Assistant</a>
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Overview</a>
+    <a href="{{ url_for('buildings_page') }}">Buildings</a>
+    <a href="{{ url_for('interventions_page') }}">Interventions</a>
+  </nav>
 </header>
 <main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
   {% block content %}{% endblock %}
 </main>
-<footer>Phase 1 · Heritage conservation records</footer>
+<footer>Phase 1 · Structured inspection records and traceable prioritisation</footer>
 </body>
 </html>

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}{{ building.name }} · Heritage Conservation{% endblock %}
+{% block content %}
+<div class="page-heading">
+<div><p class="eyebrow">BUILDING RECORD · {{ building.id }}</p><h1>{{ building.name }}</h1><p class="muted">{{ building.location }}{% if building.description %} · {{ building.description }}{% endif %}</p></div>
+<a class="button secondary" href="{{ url_for('buildings_page') }}">← All buildings</a>
+</div>
+<div class="two-col">
+<section class="panel">
+<h2>Add a zone</h2>
+<form method="post" action="{{ url_for('add_zone', building_id=building.id) }}" class="stack">
+<label>Zone name<input name="name" required placeholder="e.g. North wall"></label>
+<label>Description<textarea name="description" rows="2" placeholder="Location or identifying details"></textarea></label>
+<button class="button" type="submit">Add zone</button>
+</form>
+</section>
+<section class="panel">
+<h2>Record an inspection</h2>
+<form method="post" action="{{ url_for('add_inspection', building_id=building.id) }}" class="stack">
+<label>Inspection date<input type="date" name="date"></label>
+<label>Inspector name<input name="inspector" required></label>
+<label>Observations<textarea name="observations" rows="2" required placeholder="General inspection notes"></textarea></label>
+<button class="button" type="submit">Save inspection</button>
+</form>
+</section>
+</div>
+
+<section class="panel">
+<div class="section-head"><h2>Building zones</h2><span class="muted">{{ zones|length }} zone(s)</span></div>
+{% if zones %}
+<div class="zone-grid">
+{% for z in zones %}
+<div class="zone-card"><h3>{{ z.name }}</h3><p class="muted">{{ z.description or "No description added." }}</p><small>{{ z.id }}</small></div>
+{% endfor %}
+</div>
+{% else %}<p class="empty">Add zones before recording defects.</p>{% endif %}
+</section>
+
+<section class="panel">
+<h2>Record a structural defect</h2>
+{% if zones %}
+<form method="post" action="{{ url_for('add_defect', building_id=building.id) }}" class="form-grid">
+<label>Zone<select name="zone_id" required>{% for z in zones %}<option value="{{ z.id }}">{{ z.name }}</option>{% endfor %}</select></label>
+<label>Defect title<input name="title" required placeholder="e.g. Crack near window"></label>
+<label>Defect type<select name="defect_type" required><option>Wall crack</option><option>Water ingress / leakage</option><option>Stone deterioration</option><option>Roof damage</option><option>Ceiling crack</option><option>Foundation movement</option><option>Timber decay</option><option>Other</option></select></label>
+<label>Severity<select name="severity"><option>Low</option><option selected>Moderate</option><option>High</option><option>Critical</option></select></label>
+<label>Initial priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option></select></label>
+<label class="wide">Observation / description<textarea name="description" rows="3" required placeholder="Describe the visible defect, extent and location."></textarea></label>
+<div class="wide"><button class="button" type="submit">Save defect</button></div>
+</form>
+{% else %}<p class="empty">Create at least one zone before adding a defect.</p>{% endif %}
+</section>
+
+<section class="panel">
+<div class="section-head"><h2>Defect register</h2><span class="muted">{{ defects|length }} defect(s)</span></div>
+{% if defects %}
+{% for d in defects %}
+<div class="defect-card">
+  <div class="defect-top"><div><h3>{{ d.title }}</h3><small>{{ d.id }} · {{ d.defect_type }} · {{ (zones|selectattr('id','equalto',d.zone_id)|first).name }}</small></div><span class="pill {{ d.priority|lower }}">{{ d.priority }}</span></div>
+  <p>{{ d.description }}</p>
+  <div class="meta-line">Severity: <strong>{{ d.severity }}</strong> · Status: <strong>{{ d.status }}</strong></div>
+  {% set mapped = interventions|selectattr('id','in',d.intervention_ids)|list %}
+  <div class="mapped"><strong>Mapped interventions:</strong>
+    {% if mapped %}{% for it in mapped %}<span>{{ it.name }}</span>{% endfor %}{% else %}<span class="muted">None mapped</span>{% endif %}
+  </div>
+  {% if interventions %}
+  <form method="post" action="{{ url_for('map_intervention', defect_id=d.id) }}" class="inline-form">
+    <select name="intervention_id" aria-label="Choose intervention">{% for it in interventions %}<option value="{{ it.id }}">{{ it.name }} ({{ it.suitable_for }})</option>{% endfor %}</select>
+    <button class="button small" type="submit">Map intervention</button>
+  </form>
+  {% endif %}
+  <details><summary>Update priority / status</summary>
+    <form method="post" action="{{ url_for('update_priority', defect_id=d.id) }}" class="form-grid compact">
+      <label>New priority<select name="priority">{% for p in ['Low','Medium','High','Urgent'] %}<option {% if d.priority==p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
+      <label>Changed by<input name="changed_by" placeholder="Inspector / conservation officer"></label>
+      <label class="wide">Reason for change (required)<textarea name="reason" rows="2" required placeholder="Explain the evidence or rationale behind the change"></textarea></label>
+      <div class="wide"><button class="button small" type="submit">Save priority change</button></div>
+    </form>
+    <form method="post" action="{{ url_for('update_status', defect_id=d.id) }}" class="inline-form">
+      <select name="status">{% for s in ['Open','Under Review','In Progress','Completed'] %}<option {% if d.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+      <button class="button secondary small" type="submit">Update status</button>
+    </form>
+    <h4>Priority change history</h4>
+    {% set changes = history|selectattr('defect_id','equalto',d.id)|list %}
+    {% if changes %}
+      {% for h in changes|reverse %}
+      <div class="history-row"><strong>{{ h.old_priority }} → {{ h.new_priority }}</strong><small>{{ h.changed_at|pretty_date }} · {{ h.changed_by }}</small><p>{{ h.reason }}</p></div>
+      {% endfor %}
+    {% else %}<p class="muted">No priority changes recorded. Initial priority: {{ d.priority }}.</p>{% endif %}
+  </details>
+</div>
+{% endfor %}
+{% else %}<p class="empty">No defects recorded for this building yet.</p>{% endif %}
+</section>
+
+<section class="panel">
+<h2>Inspection history</h2>
+{% if inspections %}{% for i in inspections|reverse %}
+<div class="history-row"><strong>{{ i.date }} · {{ i.inspector }}</strong><small>{{ i.id }}</small><p>{{ i.observations }}</p></div>
+{% endfor %}{% else %}<p class="empty">No inspections recorded yet.</p>{% endif %}
+</section>
+{% endblock %}

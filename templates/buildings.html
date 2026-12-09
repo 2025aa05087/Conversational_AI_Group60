@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Buildings · Heritage Conservation{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">BUILDING REGISTER</p><h1>Buildings</h1><p class="muted">Create a record for each heritage property being surveyed.</p></div></div>
+<div class="two-col">
+<section class="panel">
+<h2>Register a building</h2>
+<form method="post" class="stack">
+<label>Building name<input name="name" required placeholder="e.g. Heritage Palace"></label>
+<label>Location<input name="location" required placeholder="City, state"></label>
+<label>Description<textarea name="description" rows="3" placeholder="Brief background or identifying details"></textarea></label>
+<button class="button" type="submit">Save building</button>
+</form>
+</section>
+<section class="panel">
+<h2>Existing buildings</h2>
+{% if buildings %}<div class="simple-list">{% for b in buildings %}
+<a class="list-row" href="{{ url_for('building_detail', building_id=b.id) }}"><span><strong>{{ b.name }}</strong><small>{{ b.location }} · {{ b.id }}</small></span><b>→</b></a>
+{% endfor %}</div>{% else %}<p class="empty">No buildings yet.</p>{% endif %}
+</section>
+</div>
+{% endblock %}

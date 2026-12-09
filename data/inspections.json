@@ -1,0 +1,26 @@
+[
+  {
+    "id": "INSP-DEMO-001",
+    "building_id": "BLD-DEMO-001",
+    "date": "2026-10-14",
+    "inspector": "Ananya Rao (Demo Inspector)",
+    "observations": "Sample walkthrough record: facade, courtyard and roof zones were reviewed for demonstration. Findings are synthetic and should be replaced with observations from an actual qualified inspection.",
+    "created_at": "2026-10-14T11:30:00+05:30"
+  },
+  {
+    "id": "INSP-DEMO-002",
+    "building_id": "BLD-DEMO-002",
+    "date": "2026-10-15",
+    "inspector": "Rahul Menon (Demo Inspector)",
+    "observations": "Sample inspection entry covering the entrance, north hall and terrace. No real site visit or engineering assessment is represented by this record.",
+    "created_at": "2026-10-15T11:15:00+05:30"
+  },
+  {
+    "id": "INSP-DEMO-003",
+    "building_id": "BLD-DEMO-003",
+    "date": "2026-10-16",
+    "inspector": "Meera Iyer (Demo Inspector)",
+    "observations": "Demonstration-only visual survey summary for the garden wall, pavilion roof and stone platform. Replace with verified field notes before operational use.",
+    "created_at": "2026-10-16T10:45:00+05:30"
+  }
+]

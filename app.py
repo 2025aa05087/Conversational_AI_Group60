@@ -2,7 +2,8 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-from flask import Flask, render_template, request, redirect, url_for, flash, abort
+from flask import Flask, render_template, request, redirect, url_for, flash, abort, jsonify, session
+from ai_assistant import ask_gemini, commit_pending_defect, discard_pending_defect
 from pathlib import Path
 from datetime import datetime
 from uuid import uuid4
@@ -259,6 +260,59 @@ def update_status(defect_id):
         flash("Defect status updated.", "success")
     zone = find_item("zones", defect["zone_id"])
     return redirect(url_for("building_detail", building_id=zone["building_id"]))
+
+# adding code for AI-assistant
+@app.route("/chat")
+def chat_page():
+    return render_template("chat.html")
+
+
+@app.route("/chat/send", methods=["POST"])
+def chat_api():
+    message = (request.get_json(silent=True) or {}).get("message", "").strip()
+    if not message:
+        return jsonify({"error": "Please enter a message."}), 400
+
+    normalized = message.casefold().strip(" .!?")
+
+    # Save a staged draft only after explicit confirmation.
+    if session.get("pending_defect") and normalized in {
+        "yes", "yes please", "confirm", "save", "save it", "confirm save"
+    }:
+        record = commit_pending_defect()
+        reply = (
+            f"Saved defect {record['id']}: {record['title']} "
+            f"with {record['priority']} priority."
+            if record else "I couldn't find a pending draft. Please describe it again."
+        )
+        history = session.get("chat_history", [])
+        history.extend([{"role": "user", "text": message}, {"role": "assistant", "text": reply}])
+        session["chat_history"] = history[-12:]
+        return jsonify({"reply": reply})
+
+    if session.get("pending_defect") and normalized in {
+        "no", "no thanks", "cancel", "discard", "do not save", "don't save"
+    }:
+        discard_pending_defect()
+        reply = "No problem. I discarded the draft; no defect record was created."
+        history = session.get("chat_history", [])
+        history.extend([{"role": "user", "text": message}, {"role": "assistant", "text": reply}])
+        session["chat_history"] = history[-12:]
+        return jsonify({"reply": reply})
+
+    history = session.get("chat_history", [])
+    history.append({"role": "user", "text": message})
+    try:
+        reply = ask_gemini(history)
+    except Exception:
+        app.logger.exception("Gemini request failed")
+        return jsonify({
+            "error": "Gemini could not complete the request. Check your API key, model name, quota and internet connection."
+        }), 502
+
+    history.append({"role": "assistant", "text": reply})
+    session["chat_history"] = history[-12:]
+    return jsonify({"reply": reply})
 
 @app.errorhandler(404)
 def not_found(_):

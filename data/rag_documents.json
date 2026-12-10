@@ -1,0 +1,44 @@
+[
+  {
+    "id": "demo-bld-001-overview",
+    "building_id": "BLD-DEMO-001",
+    "title": "Old City Merchant Haveli demo overview",
+    "content": "Fictional demonstration profile for Old City Merchant Haveli (Demo), listed at Shah Ali Banda, Hyderabad. The building description and all associated inspection details are synthetic examples, not verified historical research or a real site survey. Demo zones are Street-facing facade, Central courtyard, and Timber roof structure. Illustrative recorded defects include a fine stepped crack near an upper window, lime-plaster loss at the plinth, dampness beside the courtyard drain, and discoloration at a timber roof joint. These are sample observations and do not establish structural safety or authorize repairs.",
+    "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+    "source_files": [
+      "data/buildings.json",
+      "data/zones.json",
+      "data/defects.json"
+    ],
+    "source_type": "synthetic",
+    "is_demo": true
+  },
+  {
+    "id": "demo-bld-002-overview",
+    "building_id": "BLD-DEMO-002",
+    "title": "Deccan Civic Hall demo overview",
+    "content": "Fictional demonstration profile for Deccan Civic Hall (Demo), listed at Koti, Hyderabad. The building description and all associated inspection details are synthetic examples, not verified historical research or a real site survey. Demo zones are Main entrance and portico, North hall, and Terrace and parapet. Illustrative recorded defects include a cracked entrance step, a ceiling crack near the cornice, and water staining below a terrace outlet. These are sample observations and do not establish structural safety or authorize repairs.",
+    "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+    "source_files": [
+      "data/buildings.json",
+      "data/zones.json",
+      "data/defects.json"
+    ],
+    "source_type": "synthetic",
+    "is_demo": true
+  },
+  {
+    "id": "demo-bld-003-overview",
+    "building_id": "BLD-DEMO-003",
+    "title": "Garden Pavilion demo overview",
+    "content": "Fictional demonstration profile for Garden Pavilion (Demo), listed near Purani Haveli, Hyderabad. The building description and all associated inspection details are synthetic examples, not verified historical research or a real site survey. Demo zones are Garden-side wall, Pavilion roof, and Stone platform. Illustrative recorded defects include an open joint in garden-side masonry, a displaced roof tile near the eaves, and surface scaling on the stone platform. These are sample observations and do not establish structural safety or authorize repairs.",
+    "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+    "source_files": [
+      "data/buildings.json",
+      "data/zones.json",
+      "data/defects.json"
+    ],
+    "source_type": "synthetic",
+    "is_demo": true
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "description": "Manual relevance labels for the synthetic three-document corpus. Empty labels mean no passage is relevant.",
+  "queries": [
+    {"id": "haveli-drain", "building_id": "BLD-DEMO-001", "query": "What was observed beside the courtyard drain?", "relevant_ids": ["demo-bld-001-overview"]},
+    {"id": "haveli-roof", "building_id": "BLD-DEMO-001", "query": "What was noted at the timber roof joint?", "relevant_ids": ["demo-bld-001-overview"]},
+    {"id": "hall-step", "building_id": "BLD-DEMO-002", "query": "What was observed at the entrance step?", "relevant_ids": ["demo-bld-002-overview"]},
+    {"id": "hall-terrace", "building_id": "BLD-DEMO-002", "query": "What water staining is near the terrace outlet?", "relevant_ids": ["demo-bld-002-overview"]},
+    {"id": "pavilion-wall", "building_id": "BLD-DEMO-003", "query": "What was recorded on the garden-side masonry wall?", "relevant_ids": ["demo-bld-003-overview"]},
+    {"id": "pavilion-roof", "building_id": "BLD-DEMO-003", "query": "What was observed at the roof eaves?", "relevant_ids": ["demo-bld-003-overview"]},
+    {"id": "irrelevant-haveli", "building_id": "BLD-DEMO-001", "query": "What is the recipe for chocolate cake?", "relevant_ids": []},
+    {"id": "irrelevant-hall", "building_id": "BLD-DEMO-002", "query": "What is the orbital period of Mars?", "relevant_ids": []},
+    {"id": "irrelevant-pavilion", "building_id": "BLD-DEMO-003", "query": "Who won the football world cup in 2018?", "relevant_ids": []}
+  ]
+}

@@ -3,14 +3,17 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from flask import Flask, render_template, request, redirect, url_for, flash, abort, jsonify, session
-from ai_assistant import ask_gemini, commit_pending_defect, discard_pending_defect
 from pathlib import Path
 from datetime import datetime
 from uuid import uuid4
 import json
+import re
+
+from ai_assistant import ask_gemini, commit_pending_defect, discard_pending_defect, respond_to_building_chat
 
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "local-development-only-change-me")
+app.config.setdefault("CHAT_RESPONSE_HANDLER", respond_to_building_chat)
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 
@@ -75,6 +78,20 @@ def dashboard():
         inspections=inspections, high=high, urgent=urgent
     )
 
+@app.route("/building-chat")
+def building_chat_page():
+    buildings = read_data("buildings")
+    selected_building_id = request.args.get("building_id", "")
+    if selected_building_id and not any(
+        building.get("id") == selected_building_id for building in buildings
+    ):
+        abort(404)
+    return render_template(
+        "building_chat.html",
+        buildings=buildings,
+        selected_building_id=selected_building_id,
+    )
+
 @app.route("/buildings", methods=["GET", "POST"])
 def buildings_page():
     if request.method == "POST":
@@ -109,6 +126,103 @@ def building_detail(building_id):
     return render_template(
         "building_detail.html", building=building, zones=zones, defects=defects,
         inspections=inspections, interventions=interventions, history=history
+    )
+
+@app.route("/api/chat", methods=["POST"])
+def building_chat():
+    payload = request.get_json()
+    if not isinstance(payload, dict):
+        return jsonify(status="error", error="A JSON request body is required."), 400
+
+    buildings = read_data("buildings")
+    building_id = payload.get("building_id")
+    if not isinstance(building_id, str) or not building_id.strip():
+        return jsonify(
+            status="clarification_required",
+            reply="Choose a registered building before starting a building chat.",
+            buildings=[{"id": item.get("id"), "name": item.get("name")} for item in buildings],
+        )
+
+    matches = [item for item in buildings if item.get("id") == building_id]
+    if not matches:
+        return jsonify(status="error", error="The selected building was not found."), 404
+    if len(matches) > 1:
+        return jsonify(
+            status="clarification_required",
+            reply="The selected building ID is ambiguous. Please contact an administrator.",
+        ), 409
+    building = matches[0]
+
+    message = payload.get("message")
+    if not isinstance(message, str) or not message.strip():
+        return jsonify(
+            status="clarification_required",
+            reply=f"What would you like to know about {building.get('name', 'this building')}?",
+        )
+
+    mentioned_buildings = []
+    for item in buildings:
+        name = item.get("name")
+        if not isinstance(name, str) or not name.strip():
+            continue
+        names = [name.strip()]
+        item_id = item.get("id")
+        if isinstance(item_id, str) and item_id.startswith("BLD-DEMO-") and name.endswith(" (Demo)"):
+            names.append(name[:-7].strip())
+        if any(
+            candidate and re.search(r"(?<!\w)" + re.escape(candidate) + r"(?!\w)", message, re.IGNORECASE)
+            for candidate in names
+        ):
+            mentioned_buildings.append(item)
+    mentioned_ids = {item.get("id") for item in mentioned_buildings}
+    if len(mentioned_ids) > 1:
+        choices = ", ".join(
+            f"{item.get('name')} ({item.get('id')})" for item in mentioned_buildings
+        )
+        return jsonify(
+            status="clarification_required",
+            reply=f"Which building do you mean: {choices}?",
+        )
+    if mentioned_ids and building_id not in mentioned_ids:
+        return jsonify(
+            status="clarification_required",
+            reply=(
+                f"This chat is scoped to {building.get('name')}. "
+                "Switch the selected building to ask about another one."
+            ),
+        )
+
+    history = []
+    if session.get("chat_building_id") == building_id:
+        saved_history = session.get("building_chat_history", [])
+        if isinstance(saved_history, list):
+            history = saved_history
+    transcript = history + [{"role": "user", "text": message.strip()}]
+    session["chat_building_id"] = building_id
+    response_handler = app.config.get("CHAT_RESPONSE_HANDLER")
+    if not callable(response_handler):
+        return jsonify(
+            status="unavailable",
+            error="The building chat response service is not configured.",
+        ), 503
+
+    response = response_handler(building_id, transcript)
+    if not isinstance(response, dict) or not isinstance(response.get("reply"), str):
+        raise RuntimeError("The chat response service returned an invalid response.")
+
+    reply = response["reply"].strip()
+    if not reply:
+        raise RuntimeError("The chat response service returned an empty reply.")
+    session["chat_building_id"] = building_id
+    session["building_chat_history"] = (
+        transcript + [{"role": "assistant", "text": reply}]
+    )[-12:]
+    return jsonify(
+        status=response.get("status", "ok"),
+        reply=reply,
+        error=response.get("error"),
+        sources=response.get("sources", []),
+        actions=response.get("actions", []),
     )
 
 @app.route("/buildings/<building_id>/zones", methods=["POST"])
@@ -269,6 +383,7 @@ def chat_page():
 
 @app.route("/chat/send", methods=["POST"])
 def chat_api():
+    session.pop("chat_building_id", None)
     message = (request.get_json(silent=True) or {}).get("message", "").strip()
     if not message:
         return jsonify({"error": "Please enter a message."}), 400

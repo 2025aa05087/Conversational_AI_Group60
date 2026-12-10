@@ -1,0 +1,493 @@
+{
+  "captured_at_utc": "2026-12-10T19:30:50.622513+00:00",
+  "runtime": {
+    "python": "3.9.6",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "chromadb": "1.5.9",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "max_cosine_distance": 0.8,
+    "k": 1,
+    "repetitions": 3,
+    "queries_sha256": "f88e99db683ecb27a1c31fc793b63d13f21309c939c04ee9abe2495c1de832b3",
+    "corpus_sha256": "1b624ac3645883afa8cf6007a5ffac7b7eeca5831acb10b997a66f6a43c44c69",
+    "index_files_sha256": {
+      "data/chroma/b9082690-32d2-4c05-ab29-cfe5d939b821/data_level0.bin": "d3ca9dc64d4db7e13242f165d362adfe2f92c9def65a804ffa567d28a90f2040",
+      "data/chroma/b9082690-32d2-4c05-ab29-cfe5d939b821/header.bin": "a0e81c3b22454233bc12d0762f06dcca48261a75231cf87c79b75e69a6c00150",
+      "data/chroma/b9082690-32d2-4c05-ab29-cfe5d939b821/length.bin": "7a12e561363385e9dfeeab326368731c030ed4b374e7f5897ac819159d2884c5",
+      "data/chroma/b9082690-32d2-4c05-ab29-cfe5d939b821/link_lists.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/chroma/chroma.sqlite3": "101e3e36bf3b3184b1283bc1a560459cb5dcbc7d26c4bbe4d9b54bde4d2fc51c"
+    }
+  },
+  "summary": {
+    "precision_at_1": 1.0,
+    "relevant_returned": 18,
+    "total_returned": 18,
+    "positive_queries": 18,
+    "positive_queries_with_hit": 18,
+    "negative_queries": 9,
+    "negative_false_accepts": 0,
+    "raw_cross_building_results": 0,
+    "raw_results": 27
+  },
+  "results": [
+    {
+      "id": "haveli-drain",
+      "building_id": "BLD-DEMO-001",
+      "query": "What was observed beside the courtyard drain?",
+      "relevant_ids": [
+        "demo-bld-001-overview"
+      ],
+      "repetition": 1,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-001-overview"
+      ],
+      "distances": [
+        0.6945362091064453
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 172.0
+    },
+    {
+      "id": "haveli-roof",
+      "building_id": "BLD-DEMO-001",
+      "query": "What was noted at the timber roof joint?",
+      "relevant_ids": [
+        "demo-bld-001-overview"
+      ],
+      "repetition": 1,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-001-overview"
+      ],
+      "distances": [
+        0.726149320602417
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 60.8
+    },
+    {
+      "id": "hall-step",
+      "building_id": "BLD-DEMO-002",
+      "query": "What was observed at the entrance step?",
+      "relevant_ids": [
+        "demo-bld-002-overview"
+      ],
+      "repetition": 1,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-002-overview"
+      ],
+      "distances": [
+        0.7589645385742188
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 53.8
+    },
+    {
+      "id": "hall-terrace",
+      "building_id": "BLD-DEMO-002",
+      "query": "What water staining is near the terrace outlet?",
+      "relevant_ids": [
+        "demo-bld-002-overview"
+      ],
+      "repetition": 1,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-002-overview"
+      ],
+      "distances": [
+        0.7249929904937744
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 54.7
+    },
+    {
+      "id": "pavilion-wall",
+      "building_id": "BLD-DEMO-003",
+      "query": "What was recorded on the garden-side masonry wall?",
+      "relevant_ids": [
+        "demo-bld-003-overview"
+      ],
+      "repetition": 1,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-003-overview"
+      ],
+      "distances": [
+        0.6847848296165466
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 53.0
+    },
+    {
+      "id": "pavilion-roof",
+      "building_id": "BLD-DEMO-003",
+      "query": "What was observed at the roof eaves?",
+      "relevant_ids": [
+        "demo-bld-003-overview"
+      ],
+      "repetition": 1,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-003-overview"
+      ],
+      "distances": [
+        0.7125381827354431
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 52.6
+    },
+    {
+      "id": "irrelevant-haveli",
+      "building_id": "BLD-DEMO-001",
+      "query": "What is the recipe for chocolate cake?",
+      "relevant_ids": [],
+      "repetition": 1,
+      "status": "insufficient_evidence",
+      "returned_ids": [],
+      "distances": [],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 53.1
+    },
+    {
+      "id": "irrelevant-hall",
+      "building_id": "BLD-DEMO-002",
+      "query": "What is the orbital period of Mars?",
+      "relevant_ids": [],
+      "repetition": 1,
+      "status": "insufficient_evidence",
+      "returned_ids": [],
+      "distances": [],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 54.0
+    },
+    {
+      "id": "irrelevant-pavilion",
+      "building_id": "BLD-DEMO-003",
+      "query": "Who won the football world cup in 2018?",
+      "relevant_ids": [],
+      "repetition": 1,
+      "status": "insufficient_evidence",
+      "returned_ids": [],
+      "distances": [],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 51.6
+    },
+    {
+      "id": "haveli-drain",
+      "building_id": "BLD-DEMO-001",
+      "query": "What was observed beside the courtyard drain?",
+      "relevant_ids": [
+        "demo-bld-001-overview"
+      ],
+      "repetition": 2,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-001-overview"
+      ],
+      "distances": [
+        0.6945362091064453
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 52.3
+    },
+    {
+      "id": "haveli-roof",
+      "building_id": "BLD-DEMO-001",
+      "query": "What was noted at the timber roof joint?",
+      "relevant_ids": [
+        "demo-bld-001-overview"
+      ],
+      "repetition": 2,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-001-overview"
+      ],
+      "distances": [
+        0.726149320602417
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 52.6
+    },
+    {
+      "id": "hall-step",
+      "building_id": "BLD-DEMO-002",
+      "query": "What was observed at the entrance step?",
+      "relevant_ids": [
+        "demo-bld-002-overview"
+      ],
+      "repetition": 2,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-002-overview"
+      ],
+      "distances": [
+        0.7589645385742188
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 51.6
+    },
+    {
+      "id": "hall-terrace",
+      "building_id": "BLD-DEMO-002",
+      "query": "What water staining is near the terrace outlet?",
+      "relevant_ids": [
+        "demo-bld-002-overview"
+      ],
+      "repetition": 2,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-002-overview"
+      ],
+      "distances": [
+        0.7249929904937744
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 52.3
+    },
+    {
+      "id": "pavilion-wall",
+      "building_id": "BLD-DEMO-003",
+      "query": "What was recorded on the garden-side masonry wall?",
+      "relevant_ids": [
+        "demo-bld-003-overview"
+      ],
+      "repetition": 2,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-003-overview"
+      ],
+      "distances": [
+        0.6847848296165466
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 52.4
+    },
+    {
+      "id": "pavilion-roof",
+      "building_id": "BLD-DEMO-003",
+      "query": "What was observed at the roof eaves?",
+      "relevant_ids": [
+        "demo-bld-003-overview"
+      ],
+      "repetition": 2,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-003-overview"
+      ],
+      "distances": [
+        0.7125381827354431
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 65.6
+    },
+    {
+      "id": "irrelevant-haveli",
+      "building_id": "BLD-DEMO-001",
+      "query": "What is the recipe for chocolate cake?",
+      "relevant_ids": [],
+      "repetition": 2,
+      "status": "insufficient_evidence",
+      "returned_ids": [],
+      "distances": [],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 53.0
+    },
+    {
+      "id": "irrelevant-hall",
+      "building_id": "BLD-DEMO-002",
+      "query": "What is the orbital period of Mars?",
+      "relevant_ids": [],
+      "repetition": 2,
+      "status": "insufficient_evidence",
+      "returned_ids": [],
+      "distances": [],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 53.4
+    },
+    {
+      "id": "irrelevant-pavilion",
+      "building_id": "BLD-DEMO-003",
+      "query": "Who won the football world cup in 2018?",
+      "relevant_ids": [],
+      "repetition": 2,
+      "status": "insufficient_evidence",
+      "returned_ids": [],
+      "distances": [],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 51.9
+    },
+    {
+      "id": "haveli-drain",
+      "building_id": "BLD-DEMO-001",
+      "query": "What was observed beside the courtyard drain?",
+      "relevant_ids": [
+        "demo-bld-001-overview"
+      ],
+      "repetition": 3,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-001-overview"
+      ],
+      "distances": [
+        0.6945362091064453
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 54.3
+    },
+    {
+      "id": "haveli-roof",
+      "building_id": "BLD-DEMO-001",
+      "query": "What was noted at the timber roof joint?",
+      "relevant_ids": [
+        "demo-bld-001-overview"
+      ],
+      "repetition": 3,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-001-overview"
+      ],
+      "distances": [
+        0.726149320602417
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 52.0
+    },
+    {
+      "id": "hall-step",
+      "building_id": "BLD-DEMO-002",
+      "query": "What was observed at the entrance step?",
+      "relevant_ids": [
+        "demo-bld-002-overview"
+      ],
+      "repetition": 3,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-002-overview"
+      ],
+      "distances": [
+        0.7589645385742188
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 52.2
+    },
+    {
+      "id": "hall-terrace",
+      "building_id": "BLD-DEMO-002",
+      "query": "What water staining is near the terrace outlet?",
+      "relevant_ids": [
+        "demo-bld-002-overview"
+      ],
+      "repetition": 3,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-002-overview"
+      ],
+      "distances": [
+        0.7249929904937744
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 52.5
+    },
+    {
+      "id": "pavilion-wall",
+      "building_id": "BLD-DEMO-003",
+      "query": "What was recorded on the garden-side masonry wall?",
+      "relevant_ids": [
+        "demo-bld-003-overview"
+      ],
+      "repetition": 3,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-003-overview"
+      ],
+      "distances": [
+        0.6847848296165466
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 55.3
+    },
+    {
+      "id": "pavilion-roof",
+      "building_id": "BLD-DEMO-003",
+      "query": "What was observed at the roof eaves?",
+      "relevant_ids": [
+        "demo-bld-003-overview"
+      ],
+      "repetition": 3,
+      "status": "ok",
+      "returned_ids": [
+        "demo-bld-003-overview"
+      ],
+      "distances": [
+        0.7125381827354431
+      ],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 52.0
+    },
+    {
+      "id": "irrelevant-haveli",
+      "building_id": "BLD-DEMO-001",
+      "query": "What is the recipe for chocolate cake?",
+      "relevant_ids": [],
+      "repetition": 3,
+      "status": "insufficient_evidence",
+      "returned_ids": [],
+      "distances": [],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 51.1
+    },
+    {
+      "id": "irrelevant-hall",
+      "building_id": "BLD-DEMO-002",
+      "query": "What is the orbital period of Mars?",
+      "relevant_ids": [],
+      "repetition": 3,
+      "status": "insufficient_evidence",
+      "returned_ids": [],
+      "distances": [],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 52.4
+    },
+    {
+      "id": "irrelevant-pavilion",
+      "building_id": "BLD-DEMO-003",
+      "query": "Who won the football world cup in 2018?",
+      "relevant_ids": [],
+      "repetition": 3,
+      "status": "insufficient_evidence",
+      "returned_ids": [],
+      "distances": [],
+      "raw_results": 1,
+      "raw_cross_building_results": 0,
+      "latency_ms": 53.0
+    }
+  ]
+}

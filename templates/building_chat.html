@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Building chat · Heritage Conservation{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">BUILDING-SCOPED ASSISTANT</p>
+    <h1>Ask about a building</h1>
+    <p class="muted">Answers use retrieved information for the selected building and show their sources.</p>
+  </div>
+</div>
+
+<div class="note demo-notice">
+  Demo knowledge is synthetic and illustrative, not verified historical research, a real site survey,
+  engineering advice, or an approval. Chat cannot establish structural safety or perform physical work.
+</div>
+
+<section class="panel chat-panel" id="building-chat" data-endpoint="{{ url_for('building_chat') }}">
+  <form id="chat-form" class="chat-controls">
+    <label for="building-selector">Selected building
+      <select id="building-selector" name="building_id">
+        <option value="">Choose a registered building</option>
+        {% for building in buildings %}
+        <option value="{{ building.id }}" {% if building.id == selected_building_id %}selected{% endif %}>
+          {{ building.name }} · {{ building.id }}
+        </option>
+        {% endfor %}
+      </select>
+    </label>
+    <label for="chat-message">Your question
+      <textarea id="chat-message" name="message" rows="3" maxlength="4000"
+        placeholder="Ask about recorded zones or observations for the selected building." required></textarea>
+    </label>
+    <div class="chat-submit">
+      <button class="button" id="chat-send" type="submit">Send question</button>
+      <span class="muted" id="chat-status" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+    <p class="empty" id="chat-empty">Choose a building and ask a question to begin.</p>
+  </div>
+</section>
+<script src="{{ url_for('static', filename='chat.js') }}" defer></script>
+{% endblock %}

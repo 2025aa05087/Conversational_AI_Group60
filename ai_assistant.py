@@ -128,7 +128,7 @@ def ask_gemini(history):
         transcript.append(f"{role}: {item['text']}")
     response = client.models.generate_content(
         model=MODEL_NAME,
-        contents="\\n".join(transcript) + "\\nAssistant:",
+        contents="\n".join(transcript) + "\nAssistant:",
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_INSTRUCTION,
             tools=TOOLS,

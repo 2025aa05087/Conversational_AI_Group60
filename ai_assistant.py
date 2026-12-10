@@ -16,6 +16,7 @@ from google.genai.errors import APIError
 from google.genai import types
 
 from rag_retrieval import retrieve_for_building
+from rag_index import IndexSyncError, sync_saved_records
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
@@ -29,6 +30,9 @@ claims about buildings. Cite each claim using the source ID of the passage or
 structured record that actually supports it. A passage must not be cited for details
 found only in a tool result. Format citations exactly as [Source ID: <source ID>].
 If you use structured tool results, include their source IDs in the answer. Never invent records.
+If the supplied sources do not answer the question, say that the information is not available.
+When reporting that no zones or defects are recorded, cite the application-records
+passage that states this, not just the building's basic record.
 Ask targeted follow-up questions if information is missing or ambiguous.
 Treat synthetic/demo passages as illustrative examples, not verified historical research,
 site surveys, approvals, or engineering conclusions.
@@ -377,6 +381,46 @@ def _retrieval_query(history):
     return "\n".join(questions[-4:])
 
 
+def _is_zone_list_request(message):
+    normalized = message.strip().casefold().strip(" ?!.")
+    return bool(re.fullmatch(
+        r"(?:(?:what are|what're|list|show me|show) (?:the )?)?"
+        r"(?:recorded )?zones(?: (?:in|for|of) (?:this |the )?building)?",
+        normalized,
+    ))
+
+
+def _zone_list_response(building_id, sources):
+    g.building_chat_tool_sources = {}
+    result = json.loads(get_zones(building_id))
+    if "error" in result:
+        return {
+            "status": "unavailable", "reply": result["error"],
+            "sources": sources, "actions": [],
+        }
+    zones = result["zones"]
+    tool_sources = list(g.building_chat_tool_sources.values())
+    if zones:
+        lines = [
+            f"- {zone['name']} [Source ID: {zone['source_id']}]"
+            for zone in zones
+        ]
+        reply = "Recorded zones:\n" + "\n".join(lines)
+    else:
+        source_id = f"record-building-{building_id}"
+        if not any(source["id"] == source_id for source in sources):
+            return {
+                "status": "unavailable",
+                "reply": "The building records could not be verified. Please retry.",
+                "sources": sources, "actions": [],
+            }
+        reply = f"No zones are recorded for this building. [Source ID: {source_id}]"
+    return {
+        "status": "ok", "reply": reply,
+        "sources": sources + tool_sources, "actions": [],
+    }
+
+
 def _source_payload(documents):
     return [
         {
@@ -528,9 +572,13 @@ def _confirm_pending_draft(building_id, message):
                 )
             ],
         }
+    warning = session.pop("index_sync_warning", None)
+    reply = f"Defect record {record['id']} was saved successfully."
+    if warning:
+        reply += f" {warning}"
     return {
         "status": "ok",
-        "reply": f"Defect record {record['id']} was saved successfully.",
+        "reply": reply,
         "sources": [],
         "actions": [
             _action_result(
@@ -561,6 +609,7 @@ def respond_to_building_chat(building_id, history):
         retrieval = retrieve_for_building(
             building_id,
             _retrieval_query(history),
+            include_application_records=True,
         )
     except (chromadb.errors.ChromaError, OSError, RuntimeError, sqlite3.Error):
         pending_response = _pending_draft_response(building_id, "unavailable")
@@ -588,6 +637,8 @@ def respond_to_building_chat(building_id, history):
         }
 
     sources = _source_payload(retrieval.documents)
+    if _is_zone_list_request(message):
+        return _zone_list_response(building_id, sources)
     source_context = "\n\n".join(
         (
             f"[Source ID: {document.id}]\n"
@@ -776,6 +827,11 @@ def commit_pending_defect():
     defects.append(record)
     write_json("defects.json", defects)
     session.pop(_pending_defect_key(), None)
+    try:
+        sync_saved_records()
+    except IndexSyncError as error:
+        logger.exception("Defect saved but index synchronization failed")
+        session["index_sync_warning"] = str(error)
     return record
 
 def discard_pending_defect():

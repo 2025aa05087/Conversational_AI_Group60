@@ -1,4 +1,5 @@
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, List, Optional, Set, Tuple
@@ -6,7 +7,7 @@ from typing import Any, List, Optional, Set, Tuple
 import chromadb
 
 from rag_embeddings import LocalEmbeddingAdapter
-from rag_index import COLLECTION_NAME, INDEX_DIR
+from rag_index import COLLECTION_NAME, INDEX_DIR, RECORD_PREFIX, sync_records_index
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -22,7 +23,7 @@ class RetrievedDocument:
     source_label: str
     source_files: Tuple[str, ...]
     is_demo: bool
-    distance: float
+    distance: Optional[float]
 
 
 @dataclass(frozen=True)
@@ -59,6 +60,7 @@ def retrieve_for_building(
     index_path: Path = INDEX_DIR,
     embedding_adapter: Optional[Any] = None,
     client: Optional[Any] = None,
+    include_application_records: bool = False,
 ) -> RetrievalResult:
     if not isinstance(building_id, str) or not building_id.strip():
         raise ValueError("A registered building ID is required.")
@@ -69,15 +71,23 @@ def retrieve_for_building(
     if n_results < 1:
         raise ValueError("n_results must be greater than zero.")
 
+    if client is None and include_application_records:
+        sync_records_index(persist_directory=index_path)
     persistent_client = (
         client if client is not None else chromadb.PersistentClient(path=str(index_path))
     )
     collection = persistent_client.get_collection(COLLECTION_NAME)
     embedder = embedding_adapter if embedding_adapter is not None else LocalEmbeddingAdapter()
+    where = {"building_id": building_id}
+    if not include_application_records:
+        where = {"$and": [
+            {"building_id": building_id},
+            {"source_type": "synthetic"},
+        ]}
     result = collection.query(
         query_embeddings=[embedder.embed_query(query)],
         n_results=n_results,
-        where={"building_id": building_id},
+        where=where,
         include=["documents", "metadatas", "distances"],
     )
 
@@ -88,9 +98,28 @@ def retrieve_for_building(
     if not (len(ids) == len(contents) == len(metadatas) == len(distances)):
         raise RuntimeError("ChromaDB returned incomplete retrieval results.")
 
+    if include_application_records and re.search(r"\bzones?\b", query, re.IGNORECASE):
+        record_id = RECORD_PREFIX + building_id
+        if record_id in ids:
+            position = ids.index(record_id)
+            if distances[position] > MAX_COSINE_DISTANCE:
+                distances = list(distances)
+                distances[position] = None
+        else:
+            record = collection.get(
+                ids=[record_id], include=["documents", "metadatas"]
+            )
+            if record["ids"]:
+                ids = list(ids) + record["ids"]
+                contents = list(contents) + record["documents"]
+                metadatas = list(metadatas) + record["metadatas"]
+                distances = list(distances) + [None] * len(record["ids"])
+
     documents = []
     for document_id, content, metadata, distance in zip(ids, contents, metadatas, distances):
-        if metadata.get("building_id") != building_id or distance > MAX_COSINE_DISTANCE:
+        if metadata.get("building_id") != building_id or (
+            distance is not None and distance > MAX_COSINE_DISTANCE
+        ):
             continue
         source_label = metadata.get("source_label")
         serialized_sources = metadata.get("source_files")
@@ -118,7 +147,7 @@ def retrieve_for_building(
                 source_label=source_label,
                 source_files=tuple(source_files),
                 is_demo=is_demo,
-                distance=float(distance),
+                distance=float(distance) if distance is not None else None,
             )
         )
 

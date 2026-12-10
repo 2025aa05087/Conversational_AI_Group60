@@ -58,6 +58,7 @@ def run():
     results = []
     read_records = ai_assistant.read_json
     read_data = app_module.read_data
+    retrieve = ai_assistant.retrieve_for_building
 
     def scenario_data(kind):
         if kind == "buildings":
@@ -67,7 +68,16 @@ def run():
     with patch.object(
         ai_assistant, "read_json",
         side_effect=lambda filename: synthetic_records(filename, read_records),
-    ), patch.object(app_module, "read_data", side_effect=scenario_data):
+    ), patch.object(app_module, "read_data", side_effect=scenario_data), patch.object(
+        ai_assistant, "retrieve_for_building",
+        side_effect=lambda *args, **kwargs: retrieve(*args, **{
+            **kwargs, "include_application_records": False
+        }),
+    ), patch.object(ai_assistant, "write_json", side_effect=RuntimeError(
+        "Scenario runs must not write application records."
+    )), patch.object(app_module, "write_data", side_effect=RuntimeError(
+        "Scenario runs must not write application records."
+    )):
         for scenario in scenarios["scenarios"]:
             client = app.test_client()
             transcript = []

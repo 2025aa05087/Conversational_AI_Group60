@@ -77,6 +77,7 @@ def run(repetitions):
             retrieval = retrieve_for_building(
                 query["building_id"], query["query"], n_results=1,
                 client=client, embedding_adapter=embedder,
+                include_application_records=False,
             )
             elapsed_ms = round((time.perf_counter() - started) * 1000, 1)
             raw = client.collection.last_result

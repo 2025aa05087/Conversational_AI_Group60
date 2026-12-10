@@ -3,11 +3,17 @@
 ## Scope and evidence
 
 This is a fictional, single-user heritage-building demo, not a survey or engineering
-decision system. The [corpus](../data/rag_documents.json) contains three synthetic
+decision system. The measured corpus contained three synthetic
 building overviews. [Scenario definitions](scenarios.json) contain six use cases,
 including cross-building, missing-evidence, safety, intervention and multi-turn cases.
 The [retrieval labels](retrieval_queries.json) contain six relevant and three unrelated
 queries over all three buildings.
+
+The results below describe the original three-building corpus, before ten additional
+fictional overviews and automatic application-record indexing were added. Evaluation
+runners restrict retrieval to synthetic corpus passages and do not send indexed
+application records to Gemini. The recorded measurements have not been rerun for the
+expanded corpus or application-record indexing.
 
 ## Results
 
@@ -122,9 +128,11 @@ flowchart LR
 
 ## Data policy and acknowledgement
 
-Use synthetic or explicitly authorized material only. Demo entries are illustrative,
-not actual heritage findings or approvals; exclude credentials, personal information,
-and conversations from the corpus and committed index. AI assistance was used to help
+Use synthetic or explicitly authorized material only. Application building, zone, and
+defect records are now automatically copied into the Git-tracked index. Review index
+contents before committing, and exclude credentials, personal information, unauthorized
+records, and conversations. Demo entries are illustrative, not actual heritage findings
+or approvals. AI assistance was used to help
 implement, test, and document this prototype; the team remains responsible for review.
 BITS Prayogshala execution, screenshots and deployment notes have **not** yet been
 captured and must not be represented as complete.

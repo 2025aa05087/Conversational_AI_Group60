@@ -1,7 +1,11 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 import app as application
+from rag_index import IndexSyncError
 
 
 class BuildingChatEndpointTests(unittest.TestCase):
@@ -100,7 +104,7 @@ class BuildingChatEndpointTests(unittest.TestCase):
         self.assertIn("synthetic and illustrative", response.get_data(as_text=True))
         self.assertIn("BLD-DEMO-001", response.get_data(as_text=True))
         self.assertEqual(detail.status_code, 200)
-        self.assertIn("Chat about this building", detail.get_data(as_text=True))
+        self.assertIn("Ask Building RAG about this building", detail.get_data(as_text=True))
 
     def test_upstream_assistant_remains_available_separately(self):
         response = self.client.get("/chat")
@@ -120,3 +124,51 @@ class BuildingChatEndpointTests(unittest.TestCase):
         self.assertEqual(response.json["reply"], "No upstream draft")
         with self.client.session_transaction() as session:
             self.assertIn("building_pending_defect", session)
+
+    def test_saving_building_triggers_record_index_sync(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            data_directory = Path(temporary_directory)
+            with patch.object(application, "DATA_DIR", data_directory), patch.object(
+                application, "sync_saved_records"
+            ) as sync_records:
+                response = self.client.post(
+                    "/buildings",
+                    data={
+                        "name": "New Test Hall",
+                        "location": "Test district",
+                        "description": "A test building",
+                    },
+                )
+                saved_buildings = json.loads(
+                    (data_directory / "buildings.json").read_text(encoding="utf-8")
+                )
+
+        self.assertEqual(response.status_code, 302)
+        sync_records.assert_called_once_with()
+        self.assertEqual(len(saved_buildings), 1)
+        self.assertEqual(saved_buildings[0]["name"], "New Test Hall")
+
+    def test_index_sync_failure_warns_after_saving_building(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            data_directory = Path(temporary_directory)
+            with patch.object(application, "DATA_DIR", data_directory), patch.object(
+                application,
+                "sync_saved_records",
+                side_effect=IndexSyncError("Index update failed"),
+            ):
+                response = self.client.post(
+                    "/buildings",
+                    data={
+                        "name": "Saved Despite Index Failure",
+                        "location": "Test district",
+                        "description": "A test building",
+                    },
+                    follow_redirects=True,
+                )
+                saved_buildings = json.loads(
+                    (data_directory / "buildings.json").read_text(encoding="utf-8")
+                )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Index update failed", response.get_data(as_text=True))
+        self.assertEqual(saved_buildings[0]["name"], "Saved Despite Index Failure")

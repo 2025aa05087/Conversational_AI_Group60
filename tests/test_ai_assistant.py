@@ -38,6 +38,42 @@ class BuildingChatResponseTests(unittest.TestCase):
         client.models.generate_content.return_value.text = text
         return client
 
+    def test_recorded_zones_are_listed_from_the_selected_building(self):
+        records = {
+            "buildings.json": [{"id": "BLD-DEMO-001", "name": "Demo"}],
+            "zones.json": [
+                {"id": "ZON-DEMO-001", "building_id": "BLD-DEMO-001", "name": "Courtyard"},
+                {"id": "ZON-OTHER", "building_id": "BLD-OTHER", "name": "Other"},
+            ],
+        }
+        with patch.object(ai_assistant, "retrieve_for_building", return_value=self.retrieval), \
+                patch.object(ai_assistant, "read_json", side_effect=lambda name: records[name]), \
+                patch.object(ai_assistant.genai, "Client") as factory:
+            response = self._respond(
+                "BLD-DEMO-001", [{"role": "user", "text": "What are the recorded zones?"}]
+            )
+        self.assertIn("Courtyard [Source ID: data/zones.json#ZON-DEMO-001]", response["reply"])
+        self.assertNotIn("Other", response["reply"])
+        factory.assert_not_called()
+
+    def test_no_zones_uses_the_indexed_record_as_evidence(self):
+        document = RetrievedDocument(
+            id="record-building-BLD-DEMO-001", title="Building records",
+            content="Recorded zones: None.", source_label="Application records",
+            source_files=("data/zones.json",), is_demo=False, distance=None,
+        )
+        records = {
+            "buildings.json": [{"id": "BLD-DEMO-001", "name": "Demo"}],
+            "zones.json": [],
+        }
+        with patch.object(ai_assistant, "retrieve_for_building", return_value=RetrievalResult("ok", [document])), \
+                patch.object(ai_assistant, "read_json", side_effect=lambda name: records[name]):
+            response = self._respond(
+                "BLD-DEMO-001", [{"role": "user", "text": "recorded zones"}]
+            )
+        self.assertIn("No zones are recorded", response["reply"])
+        self.assertIn("[Source ID: record-building-BLD-DEMO-001]", response["reply"])
+
     def test_passes_retrieved_context_and_returns_source_attribution(self):
         client = self._successful_client(
             "The synthetic demo notes describe dampness near the courtyard drain "

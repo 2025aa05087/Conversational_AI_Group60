@@ -21,6 +21,76 @@
     "created_at": "2026-10-11T11:15:00+05:30"
   },
   {
+    "id": "BLD-DEMO-004",
+    "name": "Riverside Archive (Demo)",
+    "location": "Fictional riverside district",
+    "description": "Fictional masonry archive with a courtyard and tiled roof.",
+    "created_at": "2026-10-12T09:00:00+05:30"
+  },
+  {
+    "id": "BLD-DEMO-005",
+    "name": "Old Market Library (Demo)",
+    "location": "Fictional market district",
+    "description": "Fictional historic library with a reading hall and entrance porch.",
+    "created_at": "2026-10-12T09:05:00+05:30"
+  },
+  {
+    "id": "BLD-DEMO-006",
+    "name": "Hill Fort Gatehouse (Demo)",
+    "location": "Fictional hill district",
+    "description": "Fictional stone gatehouse with a gateway and parapet.",
+    "created_at": "2026-10-12T09:10:00+05:30"
+  },
+  {
+    "id": "BLD-DEMO-007",
+    "name": "Lakeside Assembly Hall (Demo)",
+    "location": "Fictional lakeside district",
+    "description": "Fictional assembly hall with timber beams and a veranda.",
+    "created_at": "2026-10-12T09:15:00+05:30"
+  },
+  {
+    "id": "BLD-DEMO-008",
+    "name": "Heritage Clock Tower (Demo)",
+    "location": "Fictional civic square",
+    "description": "Fictional masonry clock tower with stairs and a clock chamber.",
+    "created_at": "2026-10-12T09:20:00+05:30"
+  },
+  {
+    "id": "BLD-DEMO-009",
+    "name": "Garden Conservatory (Demo)",
+    "location": "Fictional garden district",
+    "description": "Fictional conservatory with a glazed roof and stone base.",
+    "created_at": "2026-10-12T09:25:00+05:30"
+  },
+  {
+    "id": "BLD-DEMO-010",
+    "name": "Old Schoolhouse (Demo)",
+    "location": "Fictional village centre",
+    "description": "Fictional schoolhouse with classrooms and a covered corridor.",
+    "created_at": "2026-10-12T09:30:00+05:30"
+  },
+  {
+    "id": "BLD-DEMO-011",
+    "name": "Craft Guild Hall (Demo)",
+    "location": "Fictional artisan quarter",
+    "description": "Fictional guild hall with a workshop and timber roof.",
+    "created_at": "2026-10-12T09:35:00+05:30"
+  },
+  {
+    "id": "BLD-DEMO-012",
+    "name": "Canal Rest House (Demo)",
+    "location": "Fictional canal district",
+    "description": "Fictional rest house with a courtyard and masonry boundary wall.",
+    "created_at": "2026-10-12T09:40:00+05:30"
+  },
+  {
+    "id": "BLD-DEMO-013",
+    "name": "Station Waiting Hall (Demo)",
+    "location": "Fictional railway district",
+    "description": "Fictional waiting hall with a ticket porch and iron roof trusses.",
+    "created_at": "2026-10-12T09:45:00+05:30"
+  },
+  {
     "id": "BLD-45d46c42",
     "created_at": "2026-12-10T11:17:41+05:30",
     "name": "Mysuru palace",

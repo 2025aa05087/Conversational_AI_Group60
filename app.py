@@ -10,6 +10,7 @@ import json
 import re
 
 from ai_assistant import ask_gemini, commit_pending_defect, discard_pending_defect, respond_to_building_chat
+from rag_index import IndexSyncError, sync_saved_records
 
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "local-development-only-change-me")
@@ -43,6 +44,12 @@ def write_data(kind, items):
     (DATA_DIR / DATA_FILES[kind]).write_text(
         json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+    if kind in {"buildings", "zones", "defects"}:
+        try:
+            sync_saved_records()
+        except IndexSyncError as error:
+            app.logger.exception("Record saved but index synchronization failed")
+            flash(str(error), "error")
 
 def new_id(prefix):
     return f"{prefix}-{uuid4().hex[:8]}"
@@ -400,6 +407,9 @@ def chat_api():
             f"with {record['priority']} priority."
             if record else "I couldn't find a pending draft. Please describe it again."
         )
+        warning = session.pop("index_sync_warning", None)
+        if warning:
+            reply += f" {warning}"
         history = session.get("chat_history", [])
         history.extend([{"role": "user", "text": message}, {"role": "assistant", "text": reply}])
         session["chat_history"] = history[-12:]

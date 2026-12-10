@@ -21,6 +21,7 @@ class BuildingRetrievalTests(unittest.TestCase):
             encoding="utf-8",
         )
         self.collection = Mock()
+        self.collection.get.return_value = {"ids": [], "documents": [], "metadatas": []}
         self.client = Mock()
         self.client.get_collection.return_value = self.collection
 
@@ -34,6 +35,7 @@ class BuildingRetrievalTests(unittest.TestCase):
             buildings_path=self.buildings_path,
             embedding_adapter=FakeEmbeddingAdapter(),
             client=self.client,
+            include_application_records=True,
         )
 
     def test_requires_a_registered_building_id(self):
@@ -114,6 +116,48 @@ class BuildingRetrievalTests(unittest.TestCase):
             "documents": [[]],
             "metadatas": [[]],
             "distances": [[]],
+        }
+
+        self.assertEqual(self._retrieve().status, "insufficient_evidence")
+
+    def test_application_records_are_available_when_similarity_is_weak(self):
+        self.collection.query.return_value = {
+            "ids": [["record-building-BLD-DEMO-001"]],
+            "documents": [["Recorded zones: None."]],
+            "metadatas": [[{
+                "building_id": "BLD-DEMO-001",
+                "title": "Building records",
+                "source_label": "Application records",
+                "source_files": '["data/zones.json"]',
+                "is_demo": False,
+            }]],
+            "distances": [[0.95]],
+        }
+
+        result = retrieve_for_building(
+            "BLD-DEMO-001", "What are the recorded zones?",
+            buildings_path=self.buildings_path,
+            embedding_adapter=FakeEmbeddingAdapter(),
+            client=self.client,
+            include_application_records=True,
+        )
+
+        self.assertEqual(result.status, "ok")
+        self.assertEqual(result.documents[0].content, "Recorded zones: None.")
+        self.assertIsNone(result.documents[0].distance)
+
+    def test_unrelated_weak_application_record_is_rejected(self):
+        self.collection.query.return_value = {
+            "ids": [["record-building-BLD-DEMO-001"]],
+            "documents": [["Recorded zones: None."]],
+            "metadatas": [[{
+                "building_id": "BLD-DEMO-001",
+                "title": "Building records",
+                "source_label": "Application records",
+                "source_files": '["data/zones.json"]',
+                "is_demo": False,
+            }]],
+            "distances": [[0.95]],
         }
 
         self.assertEqual(self._retrieve().status, "insufficient_evidence")

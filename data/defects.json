@@ -139,5 +139,17 @@
       "INT-DEMO-003"
     ],
     "created_at": "2026-10-16T10:00:00+05:30"
+  },
+  {
+    "id": "DEF-00bc6f3f",
+    "zone_id": "ZON-DEMO-007",
+    "title": "Holes and cracks",
+    "defect_type": "Wall crack",
+    "description": "Holes and cracks in the garden-side wall",
+    "severity": "Moderate",
+    "priority": "Medium",
+    "status": "Open",
+    "intervention_ids": [],
+    "created_at": "2026-12-10T01:17:22+05:30"
   }
 ]

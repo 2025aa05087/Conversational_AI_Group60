@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant · Heritage Conservation{% endblock %}
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+<div class="page-heading">
+  <div><p class="eyebrow">CONVERSATIONAL AI · PHASE 1</p><h1>Heritage assistant</h1>
+  <p class="muted">Ask questions or record inspection information in natural language.</p></div>
+</div>
+<section class="chat-shell">
+  <div class="chat-intro"><strong>Heritage Conservation Assistant</strong>
+    <p>I can look up buildings, zones, defects and approved interventions, and help prepare defect records.</p>
+    <div class="suggestions">
+      <button type="button" data-prompt="Show me all registered buildings.">List buildings</button>
+      <button type="button" data-prompt="Show the zones in Heritage Palace.">Show zones</button>
+      <button type="button" data-prompt="Show defects recorded in Heritage Palace.">View defects</button>
+    </div>
+  </div>
+  <div id="chat-messages" class="chat-messages" aria-live="polite">
+    <div class="chat-bubble assistant">Hello! What would you like to know about the heritage survey records?</div>
+  </div>
+  <form id="chat-form" class="chat-input">
+    <input id="chat-text" autocomplete="off" placeholder="Type your message..." required>
+    <button class="button" type="submit">Send</button>
+  </form>
+  <p class="chat-footnote">New defect records are shown for confirmation before they are saved.</p>
+</section>
+<script>
+const form = document.getElementById("chat-form");
+const input = document.getElementById("chat-text");
+const messages = document.getElementById("chat-messages");
+const sendButton = form.querySelector("button");
+const suggestionButtons = document.querySelectorAll("[data-prompt]");
+let isSending = false;
+
+function showTypingIndicator() {
+  const indicator = document.createElement("div");
+  indicator.className = "chat-bubble assistant typing-indicator";
+  indicator.id = "typing-indicator";
+  indicator.setAttribute("role", "status");
+  indicator.setAttribute("aria-label", "Assistant is preparing a response");
+  indicator.innerHTML = '<span></span><span></span><span></span><small>Preparing response…</small>';
+  messages.appendChild(indicator);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function removeTypingIndicator() {
+  const indicator = document.getElementById("typing-indicator");
+  if (indicator) indicator.remove();
+}
+
+function setSendingState(sending) {
+  isSending = sending;
+  input.disabled = sending;
+  sendButton.disabled = sending;
+  suggestionButtons.forEach(button => { button.disabled = sending; });
+  sendButton.textContent = sending ? "Sending…" : "Send";
+}
+
+function addBubble(text, who) {
+  const el = document.createElement("div");
+  el.className = "chat-bubble " + who;
+
+  // Render Markdown only for assistant replies; keep user messages as plain text.
+  if (who === "assistant") {
+    el.innerHTML = renderAssistantMessage(text);
+  } else {
+    el.textContent = text;
+  }
+
+  messages.appendChild(el);
+  messages.scrollTop = messages.scrollHeight;
+}
+async function sendMessage(text) {
+  if (!text.trim() || isSending) return;
+
+  addBubble(text, "user");
+  input.value = "";
+  setSendingState(true);
+  showTypingIndicator();
+
+  try {
+    const response = await fetch("{{ url_for('chat_api') }}", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({message: text})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Request failed");
+    addBubble(data.reply, "assistant");
+  } catch (err) {
+    addBubble("Sorry, something went wrong: " + err.message, "assistant");
+  } finally {
+    removeTypingIndicator();
+    setSendingState(false);
+    input.focus();
+  }
+}
+function renderAssistantMessage(message) {
+    return DOMPurify.sanitize(
+        marked.parse(message)
+    );
+}
+form.addEventListener("submit", e => { e.preventDefault(); sendMessage(input.value); });
+document.querySelectorAll("[data-prompt]").forEach(b =>
+  b.addEventListener("click", () => sendMessage(b.dataset.prompt)));
+</script>
+{% endblock %}

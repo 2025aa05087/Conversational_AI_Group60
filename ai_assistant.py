@@ -1,5 +1,9 @@
 import json
 import os
+import logging
+
+logger = logging.getLogger(__name__)
+
 from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
@@ -12,21 +16,49 @@ DATA_DIR = Path(__file__).resolve().parent / "data"
 MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
+
 SYSTEM_INSTRUCTION = """
 You are a conversational assistant for a heritage-building survey application.
-Use tools to retrieve actual buildings, zones, defects and approved interventions.
-Never invent records. Ask follow-up questions if information is missing or ambiguous.
-Do not make definitive structural-safety judgements or silently infer severity/priority.
-For a new defect, call prepare_defect_record only when all fields are known.
-That tool stages a draft but DOES NOT save it. Show the draft and ask the user to
-reply YES to save or NO to discard. Never claim a record was saved before confirmation.
-Only describe interventions returned by the approved catalogue.
-RESPONSE FORMATTING RULES:
 
+GENERAL RULES:
+1. Use tools to retrieve actual buildings, zones, defects and approved interventions.
+2. Never invent records, names, IDs or relationships.
+3. Ask follow-up questions if information is missing or ambiguous.
+4. Do not make definitive structural-safety judgements.
+5. Do not silently infer severity or priority.
+
+BUILDING AND ZONE RULES:
+1. Whenever a user identifies a building for creating a defect,
+   retrieve its zones using get_zones.
+2. Only use zones returned by get_zones for the currently selected building.
+3. Never generate zone names from memory or previous conversation messages.
+4. Never reuse zones retrieved for another building.
+5. Present only the zones returned by the latest get_zones call.
+6. If the building changes, retrieve its zones again.
+7. Never silently substitute one zone for another.
+8. Do not proceed with defect creation until the user explicitly
+   selects a valid zone.
+9. If a zone is invalid, retrieve the zones again and ask the user
+   to select from the returned options.
+
+DEFECT CREATION:
+1. Collect all required fields before preparing a defect.
+2. Validate the building and zone relationship using their IDs.
+3. Call prepare_defect_record only when all required fields are known.
+4. That tool stages a draft but DOES NOT save it.
+5. Show the complete draft and ask the user to reply YES to save
+   or NO to discard.
+6. Never claim a record was saved before confirmation.
+7. Never change a user-selected building or zone without asking.
+
+INTERVENTIONS:
+Only describe interventions returned by the approved catalogue.
+
+RESPONSE FORMATTING RULES:
 1. When listing registered buildings, use a concise bullet list.
 2. When listing zones, use a concise bullet list.
 3. When listing defects, ALWAYS use a Markdown table.
-4. The defect table should contain these columns:
+4. The defect table must contain:
    - Defect ID
    - Zone
    - Defect Type
@@ -34,10 +66,10 @@ RESPONSE FORMATTING RULES:
    - Priority
 5. Do not include lengthy descriptions in the defect table.
 6. After the table, mention the total number of defects.
-7. Offer to provide detailed information about a specific defect
-   if the user wants it.
+7. Offer detailed information about a specific defect if requested.
 8. Do not omit defects when displaying the complete list.
 """
+
 
 def read_json(filename):
     path = DATA_DIR / filename
@@ -59,14 +91,38 @@ def get_buildings() -> str:
         for b in read_json("buildings.json")
     ], ensure_ascii=False)
 
-def get_zones(building_name: str) -> str:
-    """List zones registered under a building. Use the exact building name."""
-    buildings = [b for b in read_json("buildings.json")
-                 if b.get("name", "").casefold() == building_name.casefold()]
+
+def get_zones(building_id: str) -> str:
+    """Retrieve zones belonging to an exact registered building ID."""
+
+    buildings = [
+        b for b in read_json("buildings.json")
+        if b.get("id") == building_id
+    ]
+
     if len(buildings) != 1:
-        return json.dumps({"error": "Building not found or ambiguous. Ask the user to select a registered building."})
-    zones = [z for z in read_json("zones.json") if z.get("building_id") == buildings[0]["id"]]
-    return json.dumps(zones, ensure_ascii=False)
+        return json.dumps({
+            "error": "Building not found. Ask the user to select a registered building."
+        })
+
+    zones = [
+        {
+            "id": z.get("id"),
+            "name": z.get("name"),
+            "description": z.get("description")
+        }
+        for z in read_json("zones.json")
+        if z.get("building_id") == building_id
+    ]
+
+    result = {
+        "building_id": building_id,
+        "building_name": buildings[0]["name"],
+        "zones": zones
+    }
+
+    return json.dumps(result, ensure_ascii=False)
+
 
 def get_defects(building_name: str) -> str:
     """Retrieve defects recorded against a building, including zone, severity, priority and status."""
@@ -92,28 +148,53 @@ def get_approved_interventions(defect_type: str) -> str:
                or x.get("suitable_for", "").casefold() in defect_type.casefold()]
     return json.dumps(matches, ensure_ascii=False)
 
-def prepare_defect_record(building_name: str, zone_name: str, title: str,
+def prepare_defect_record(building_id: str, zone_id: str, title: str,
                           defect_type: str, description: str,
                           severity: str, priority: str) -> str:
     """Prepare (but do not save) a defect draft. The inspector must explicitly confirm it."""
-    buildings = [b for b in read_json("buildings.json")
-                 if b.get("name", "").casefold() == building_name.casefold()]
+
+    buildings = [
+        b for b in read_json("buildings.json")
+        if b.get("id") == building_id
+    ]
+
     if len(buildings) != 1:
-        return json.dumps({"error": "Building not found or ambiguous. Ask the user to select a registered building."})
-    zones = [z for z in read_json("zones.json")
-             if z.get("building_id") == buildings[0]["id"]
-             and z.get("name", "").casefold() == zone_name.casefold()]
+        return json.dumps({
+            "error": "Invalid building ID."
+        })
+
+    zones = [
+        z for z in read_json("zones.json")
+        if z.get("id") == zone_id
+        and z.get("building_id") == building_id
+    ]
+
+    logger.info(
+        "PREPARE_DEFECT | building_id=%s | zone_id=%s",
+        building_id,
+        zone_id
+    )
+
     if len(zones) != 1:
-        return json.dumps({"error": "Zone not found in this building or ambiguous. Retrieve zones and ask the user."})
+        return json.dumps({
+            "error": "Invalid zone ID for this building. Retrieve zones again."
+        })
+
     if severity not in {"Low", "Moderate", "High", "Critical"}:
         return json.dumps({"error": "Severity must be Low, Moderate, High or Critical."})
     if priority not in {"Low", "Medium", "High", "Urgent"}:
         return json.dumps({"error": "Priority must be Low, Medium, High or Urgent."})
+
     draft = {
-        "building_id": buildings[0]["id"], "building_name": buildings[0]["name"],
-        "zone_id": zones[0]["id"], "zone_name": zones[0]["name"],
-        "title": title, "defect_type": defect_type, "description": description,
-        "severity": severity, "priority": priority
+        "building_id": building_id,
+        "building_name": buildings[0]["name"],
+        "zone_id": zone_id,
+        "zone_name": zones[0]["name"],
+        "title": title,
+        "defect_type": defect_type,
+        "description": description,
+        "severity": severity,
+        "priority": priority
     }
     session["pending_defect"] = draft
     return json.dumps({"status": "awaiting_confirmation", "draft": draft,

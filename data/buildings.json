@@ -26,5 +26,12 @@
     "name": "Mysuru palace",
     "location": "Mysuru",
     "description": "small crack found near the durbar hall pillar"
+  },
+  {
+    "id": "BLD-3c482a48",
+    "name": "Jaganmohan Palace",
+    "location": "Mysuru, Karnataka",
+    "description": "Heritage building housing art gallery now.",
+    "created_at": "2026-12-11T12:20:02+05:30"
   }
 ]

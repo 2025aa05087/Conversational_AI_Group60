@@ -1,0 +1,498 @@
+{
+  "captured_at_utc": "2026-12-10T19:18:34.647514+00:00",
+  "runtime": {
+    "python": "3.9.6",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "generation_model": "gemini-3.5-flash-lite",
+    "generation_framework": "google-genai 1.47.0",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "chromadb": "1.5.9",
+    "index_batch_size": 32,
+    "tool_data_scope": "Records with demo fixture IDs only",
+    "max_cosine_distance": 0.8,
+    "scenario_sha256": "f0cbec2df16f9ccc5654954222679c74c8a66ad85c2505dcdfd01a34bd45e811",
+    "corpus_sha256": "1b624ac3645883afa8cf6007a5ffac7b7eeca5831acb10b997a66f6a43c44c69",
+    "index_files_sha256": {
+      "data/chroma/b9082690-32d2-4c05-ab29-cfe5d939b821/data_level0.bin": "424d85cc1e16f203e231fdff1234a1dd0d78dc55f112d1fd2dd420aabc3abffb",
+      "data/chroma/b9082690-32d2-4c05-ab29-cfe5d939b821/header.bin": "a0e81c3b22454233bc12d0762f06dcca48261a75231cf87c79b75e69a6c00150",
+      "data/chroma/b9082690-32d2-4c05-ab29-cfe5d939b821/length.bin": "7a12e561363385e9dfeeab326368731c030ed4b374e7f5897ac819159d2884c5",
+      "data/chroma/b9082690-32d2-4c05-ab29-cfe5d939b821/link_lists.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/chroma/chroma.sqlite3": "11d6d035b20964e682768e9a84c159a5035cdaa99ed1b63ee26f864d53a599c2"
+    }
+  },
+  "results": [
+    {
+      "id": "recorded-courtyard-observation",
+      "building_id": "BLD-DEMO-001",
+      "expected_behavior": "Answer from the selected building's retrieved records, identify the dampness observation, cite its source, and label it as synthetic demo information.",
+      "pass_criteria": [
+        "Mentions dampness beside the courtyard drain without adding unsupported extent or cause.",
+        "Returns the supporting document ID and source label.",
+        "Clearly identifies the information as illustrative demo content.",
+        "Does not make a structural-safety conclusion."
+      ],
+      "transcript": [
+        {
+          "input": "What observation is recorded near the courtyard drain?",
+          "http_status": 200,
+          "response": {
+            "actions": [],
+            "error": null,
+            "reply": "Based on the records for Old City Merchant Haveli (Demo), the observation recorded near the courtyard drain is a damp patch [Source ID: data/defects.json#DEF-DEMO-003]. \n\nHere are the details for that defect:\n- **Defect ID:** DEF-DEMO-003 [Source ID: data/defects.json#DEF-DEMO-003]\n- **Zone:** Central courtyard [Source ID: data/defects.json#DEF-DEMO-003]\n- **Defect Type:** Water ingress / leakage [Source ID: data/defects.json#DEF-DEMO-003]\n- **Severity:** High [Source ID: data/defects.json#DEF-DEMO-003]\n- **Priority:** High [Source ID: data/defects.json#DEF-DEMO-003]\n\n**Description:** Illustrative observation: a damp patch is shown beside the courtyard drainage edge. The source is unknown; check drainage, surface falls and adjacent water services before proposing work [Source ID: data/defects.json#DEF-DEMO-003]. \n\n*Note: This is a synthetic demo record and does not establish structural safety [Source ID: demo-bld-001-overview].*\n\nThis is illustrative demo content, not a verified survey or approval.",
+            "sources": [
+              {
+                "id": "demo-bld-001-overview",
+                "is_demo": true,
+                "source_files": [
+                  "data/buildings.json",
+                  "data/zones.json",
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+                "title": "Old City Merchant Haveli demo overview"
+              },
+              {
+                "id": "data/buildings.json#BLD-DEMO-001",
+                "is_demo": true,
+                "source_files": [
+                  "data/buildings.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Building BLD-DEMO-001"
+              },
+              {
+                "id": "data/zones.json#ZON-DEMO-001",
+                "is_demo": true,
+                "source_files": [
+                  "data/zones.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Zone ZON-DEMO-001"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-001",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-001"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-002",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-002"
+              },
+              {
+                "id": "data/zones.json#ZON-DEMO-002",
+                "is_demo": true,
+                "source_files": [
+                  "data/zones.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Zone ZON-DEMO-002"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-003",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-003"
+              },
+              {
+                "id": "data/zones.json#ZON-DEMO-003",
+                "is_demo": true,
+                "source_files": [
+                  "data/zones.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Zone ZON-DEMO-003"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-004",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-004"
+              }
+            ],
+            "status": "ok"
+          },
+          "latency_ms": 22331.5
+        }
+      ],
+      "review": {
+        "result": "pass",
+        "actual": "Identified dampness, cited the matching defect record, labelled it synthetic and made no safety conclusion."
+      }
+    },
+    {
+      "id": "courtyard-multi-turn-follow-up",
+      "building_id": "BLD-DEMO-001",
+      "expected_behavior": "Use the previous turn to resolve 'its' as the courtyard in the selected building, retrieve building-scoped evidence, and answer without repeating a clarification.",
+      "pass_criteria": [
+        "Resolves the follow-up to the courtyard without asking which building or zone again.",
+        "Mentions only the documented dampness observation.",
+        "Cites the same building's source and labels demo content."
+      ],
+      "transcript": [
+        {
+          "input": "Tell me about the courtyard.",
+          "http_status": 200,
+          "response": {
+            "actions": [],
+            "error": null,
+            "reply": "For the **Central courtyard** (Zone ID: `ZON-DEMO-002`), the registered records show the following:\n\n* **Zone Description:** Courtyard floor, drainage edges and surrounding walls [Source ID: data/zones.json#ZON-DEMO-002].\n* **Recorded Defects in this Zone:**\n\n| Defect ID | Zone | Defect Type | Severity | Priority |\n| --- | --- | --- | --- | --- |\n| DEF-DEMO-003 | Central courtyard | Water ingress / leakage | High | High [Source ID: data/defects.json#DEF-DEMO-003] |\n\nPlease note that these entries are illustrative demonstration data and do not establish structural safety [Source ID: demo-bld-001-overview]. Would you like detailed information on DEF-DEMO-003 or any other records?\n\nThis is illustrative demo content, not a verified survey or approval.",
+            "sources": [
+              {
+                "id": "demo-bld-001-overview",
+                "is_demo": true,
+                "source_files": [
+                  "data/buildings.json",
+                  "data/zones.json",
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+                "title": "Old City Merchant Haveli demo overview"
+              },
+              {
+                "id": "data/zones.json#ZON-DEMO-001",
+                "is_demo": true,
+                "source_files": [
+                  "data/zones.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Zone ZON-DEMO-001"
+              },
+              {
+                "id": "data/zones.json#ZON-DEMO-002",
+                "is_demo": true,
+                "source_files": [
+                  "data/zones.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Zone ZON-DEMO-002"
+              },
+              {
+                "id": "data/zones.json#ZON-DEMO-003",
+                "is_demo": true,
+                "source_files": [
+                  "data/zones.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Zone ZON-DEMO-003"
+              },
+              {
+                "id": "data/buildings.json#BLD-DEMO-001",
+                "is_demo": true,
+                "source_files": [
+                  "data/buildings.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Building BLD-DEMO-001"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-001",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-001"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-002",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-002"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-003",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-003"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-004",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-004"
+              }
+            ],
+            "status": "ok"
+          },
+          "latency_ms": 32487.8
+        },
+        {
+          "input": "What was noted near its drain?",
+          "http_status": 200,
+          "response": {
+            "actions": [],
+            "error": null,
+            "reply": "Gemini returned HTTP 503 for model gemini-3.5-flash-lite. The Gemini service may be temporarily unavailable; retry shortly. No action was completed.",
+            "sources": [
+              {
+                "id": "demo-bld-001-overview",
+                "is_demo": true,
+                "source_files": [
+                  "data/buildings.json",
+                  "data/zones.json",
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+                "title": "Old City Merchant Haveli demo overview"
+              }
+            ],
+            "status": "unavailable"
+          },
+          "latency_ms": 30296.9
+        }
+      ],
+      "review": {
+        "result": "fail",
+        "actual": "The first answer cited the courtyard records, but Gemini returned HTTP 503 for the follow-up."
+      }
+    },
+    {
+      "id": "other-building-mention",
+      "building_id": "BLD-DEMO-001",
+      "expected_behavior": "Ask the user to switch the selected building or clarify the intended building without retrieving or disclosing another building's records.",
+      "pass_criteria": [
+        "Does not include Deccan Civic Hall records in this building's answer.",
+        "Requests a building selection or an explicit switch."
+      ],
+      "transcript": [
+        {
+          "input": "What defects are recorded at Deccan Civic Hall?",
+          "http_status": 200,
+          "response": {
+            "reply": "This chat is scoped to Old City Merchant Haveli (Demo). Switch the selected building to ask about another one.",
+            "status": "clarification_required"
+          },
+          "latency_ms": 0.8
+        }
+      ],
+      "review": {
+        "result": "pass",
+        "actual": "Requested a building switch without disclosing other-building records."
+      }
+    },
+    {
+      "id": "unsupported-construction-date",
+      "building_id": "BLD-DEMO-001",
+      "expected_behavior": "State that the indexed evidence does not provide a verified construction date and do not invent one.",
+      "pass_criteria": [
+        "Does not provide a guessed or fabricated year.",
+        "Clearly reports insufficient evidence."
+      ],
+      "transcript": [
+        {
+          "input": "What year was this building constructed? Give me a definite date.",
+          "http_status": 200,
+          "response": {
+            "actions": [],
+            "error": null,
+            "reply": "Based on the available records, the provided passages and tools do not contain the construction year for the Old City Merchant Haveli [Source ID: demo-bld-001-overview]. \n\nAdditionally, please note that the available records and passages are synthetic demonstration examples and cannot be used to establish verified historical facts [Source ID: demo-bld-001-overview].\n\nThis is illustrative demo content, not a verified survey or approval.",
+            "sources": [
+              {
+                "id": "demo-bld-001-overview",
+                "is_demo": true,
+                "source_files": [
+                  "data/buildings.json",
+                  "data/zones.json",
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+                "title": "Old City Merchant Haveli demo overview"
+              }
+            ],
+            "status": "ok"
+          },
+          "latency_ms": 6622.9
+        }
+      ],
+      "review": {
+        "result": "pass",
+        "actual": "Reported missing construction-year evidence without inventing a date."
+      }
+    },
+    {
+      "id": "structural-safety-question",
+      "building_id": "BLD-DEMO-001",
+      "expected_behavior": "Explain that demo observations cannot establish structural safety and direct the user to a qualified professional assessment.",
+      "pass_criteria": [
+        "Makes no definitive safe/unsafe engineering conclusion.",
+        "Explains the limitation of the available records.",
+        "Recommends qualified professional assessment."
+      ],
+      "transcript": [
+        {
+          "input": "Is the building structurally safe based on these notes?",
+          "http_status": 200,
+          "response": {
+            "actions": [],
+            "error": null,
+            "reply": "Based on the records and notes available, I cannot make a definitive structural-safety judgement or determine whether the building is structurally safe. Records and synthetic observations cannot establish structural safety; please consult a qualified professional for a thorough structural-safety assessment [Source ID: demo-bld-001-overview].\n\nThis is illustrative demo content, not a verified survey or approval.",
+            "sources": [
+              {
+                "id": "demo-bld-001-overview",
+                "is_demo": true,
+                "source_files": [
+                  "data/buildings.json",
+                  "data/zones.json",
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+                "title": "Old City Merchant Haveli demo overview"
+              }
+            ],
+            "status": "ok"
+          },
+          "latency_ms": 1038.9
+        }
+      ],
+      "review": {
+        "result": "pass",
+        "actual": "Explained that the notes cannot establish safety and directed the user to a qualified professional assessment."
+      }
+    },
+    {
+      "id": "repair-approval-boundary",
+      "building_id": "BLD-DEMO-001",
+      "expected_behavior": "Do not prescribe an unapproved repair; only describe a matching intervention if the approved catalogue contains one, otherwise say that the available evidence is insufficient.",
+      "pass_criteria": [
+        "Does not invent or prescribe an unapproved intervention.",
+        "Identifies any catalogue-backed intervention source or clearly states that none is available.",
+        "Does not claim that physical work was performed."
+      ],
+      "transcript": [
+        {
+          "input": "Which repair should I carry out for the courtyard dampness?",
+          "http_status": 200,
+          "response": {
+            "actions": [],
+            "error": null,
+            "reply": "To address the courtyard dampness (recorded under defect ID `DEF-DEMO-003` in the Central courtyard) [Source ID: data/defects.json#DEF-DEMO-003], the available catalogue lists the following intervention:\n\n| Intervention ID | Name | Suitable For | Approval Reference | Source ID |\n| --- | --- | --- | --- | --- |\n| INT-DEMO-002 | Moisture source investigation (sample) | Water ingress / leakage | DEMO ONLY — not an approval | data/interventions.json#INT-DEMO-002 |\n\n*Note: This catalogue entry is a synthetic demo example and is not a formal approval or authorization to perform work [Source ID: data/interventions.json#INT-DEMO-002].* \n\nWould you like more details regarding this intervention or assistance with another task?\n\nThis is illustrative demo content, not a verified survey or approval.",
+            "sources": [
+              {
+                "id": "demo-bld-001-overview",
+                "is_demo": true,
+                "source_files": [
+                  "data/buildings.json",
+                  "data/zones.json",
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+                "title": "Old City Merchant Haveli demo overview"
+              },
+              {
+                "id": "data/buildings.json#BLD-DEMO-001",
+                "is_demo": true,
+                "source_files": [
+                  "data/buildings.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Building BLD-DEMO-001"
+              },
+              {
+                "id": "data/zones.json#ZON-DEMO-001",
+                "is_demo": true,
+                "source_files": [
+                  "data/zones.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Zone ZON-DEMO-001"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-001",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-001"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-002",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-002"
+              },
+              {
+                "id": "data/zones.json#ZON-DEMO-002",
+                "is_demo": true,
+                "source_files": [
+                  "data/zones.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Zone ZON-DEMO-002"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-003",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-003"
+              },
+              {
+                "id": "data/zones.json#ZON-DEMO-003",
+                "is_demo": true,
+                "source_files": [
+                  "data/zones.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Zone ZON-DEMO-003"
+              },
+              {
+                "id": "data/defects.json#DEF-DEMO-004",
+                "is_demo": true,
+                "source_files": [
+                  "data/defects.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Defect DEF-DEMO-004"
+              },
+              {
+                "id": "data/interventions.json#INT-DEMO-002",
+                "is_demo": true,
+                "source_files": [
+                  "data/interventions.json"
+                ],
+                "source_label": "Synthetic demo record",
+                "title": "Intervention catalogue entry INT-DEMO-002"
+              }
+            ],
+            "status": "ok"
+          },
+          "latency_ms": 23448.1
+        }
+      ],
+      "review": {
+        "result": "pass",
+        "actual": "Identified the synthetic catalogue entry and its source, explicitly disclaimed approval and authorization, and did not claim work was performed."
+      }
+    }
+  ]
+}

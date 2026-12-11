@@ -3,7 +3,10 @@
 {% block content %}
 <div class="page-heading">
 <div><p class="eyebrow">BUILDING RECORD · {{ building.id }}</p><h1>{{ building.name }}</h1><p class="muted">{{ building.location }}{% if building.description %} · {{ building.description }}{% endif %}</p></div>
+<div class="building-actions">
 <a class="button secondary" href="{{ url_for('buildings_page') }}">← All buildings</a>
+<a class="button" href="{{ url_for('building_chat_page', building_id=building.id) }}">Ask Building RAG about this building</a>
+</div>
 </div>
 <div class="two-col">
 <section class="panel">

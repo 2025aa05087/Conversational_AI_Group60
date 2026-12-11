@@ -1,0 +1,104 @@
+[
+  {
+    "id": "demo-bld-001-overview",
+    "building_id": "BLD-DEMO-001",
+    "title": "Old City Merchant Haveli demo overview",
+    "content": "Fictional demonstration profile for Old City Merchant Haveli (Demo), listed at Shah Ali Banda, Hyderabad. The building description and all associated inspection details are synthetic examples, not verified historical research or a real site survey. Demo zones are Street-facing facade, Central courtyard, and Timber roof structure. Illustrative recorded defects include a fine stepped crack near an upper window, lime-plaster loss at the plinth, dampness beside the courtyard drain, and discoloration at a timber roof joint. These are sample observations and do not establish structural safety or authorize repairs.",
+    "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+    "source_files": [
+      "data/buildings.json",
+      "data/zones.json",
+      "data/defects.json"
+    ],
+    "source_type": "synthetic",
+    "is_demo": true
+  },
+  {
+    "id": "demo-bld-002-overview",
+    "building_id": "BLD-DEMO-002",
+    "title": "Deccan Civic Hall demo overview",
+    "content": "Fictional demonstration profile for Deccan Civic Hall (Demo), listed at Koti, Hyderabad. The building description and all associated inspection details are synthetic examples, not verified historical research or a real site survey. Demo zones are Main entrance and portico, North hall, and Terrace and parapet. Illustrative recorded defects include a cracked entrance step, a ceiling crack near the cornice, and water staining below a terrace outlet. These are sample observations and do not establish structural safety or authorize repairs.",
+    "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+    "source_files": [
+      "data/buildings.json",
+      "data/zones.json",
+      "data/defects.json"
+    ],
+    "source_type": "synthetic",
+    "is_demo": true
+  },
+  {
+    "id": "demo-bld-003-overview",
+    "building_id": "BLD-DEMO-003",
+    "title": "Garden Pavilion demo overview",
+    "content": "Fictional demonstration profile for Garden Pavilion (Demo), listed near Purani Haveli, Hyderabad. The building description and all associated inspection details are synthetic examples, not verified historical research or a real site survey. Demo zones are Garden-side wall, Pavilion roof, and Stone platform. Illustrative recorded defects include an open joint in garden-side masonry, a displaced roof tile near the eaves, and surface scaling on the stone platform. These are sample observations and do not establish structural safety or authorize repairs.",
+    "source_label": "Synthetic demo summary assembled from repository building, zone, and defect records",
+    "source_files": [
+      "data/buildings.json",
+      "data/zones.json",
+      "data/defects.json"
+    ],
+    "source_type": "synthetic",
+    "is_demo": true
+  },
+  {
+    "id": "demo-bld-004-overview", "building_id": "BLD-DEMO-004",
+    "title": "Riverside Archive demo overview",
+    "content": "Fictional demonstration property Riverside Archive in a fictional riverside district. A masonry archive with a courtyard and tiled roof. This is synthetic information, not a verified survey or engineering assessment.",
+    "source_label": "Synthetic demo building record", "source_files": ["data/buildings.json"], "source_type": "synthetic", "is_demo": true
+  },
+  {
+    "id": "demo-bld-005-overview", "building_id": "BLD-DEMO-005",
+    "title": "Old Market Library demo overview",
+    "content": "Fictional demonstration property Old Market Library in a fictional market district. A historic library with a reading hall and entrance porch. This is synthetic information, not a verified survey or engineering assessment.",
+    "source_label": "Synthetic demo building record", "source_files": ["data/buildings.json"], "source_type": "synthetic", "is_demo": true
+  },
+  {
+    "id": "demo-bld-006-overview", "building_id": "BLD-DEMO-006",
+    "title": "Hill Fort Gatehouse demo overview",
+    "content": "Fictional demonstration property Hill Fort Gatehouse in a fictional hill district. A stone gatehouse with a gateway and parapet. This is synthetic information, not a verified survey or engineering assessment.",
+    "source_label": "Synthetic demo building record", "source_files": ["data/buildings.json"], "source_type": "synthetic", "is_demo": true
+  },
+  {
+    "id": "demo-bld-007-overview", "building_id": "BLD-DEMO-007",
+    "title": "Lakeside Assembly Hall demo overview",
+    "content": "Fictional demonstration property Lakeside Assembly Hall in a fictional lakeside district. An assembly hall with timber beams and a veranda. This is synthetic information, not a verified survey or engineering assessment.",
+    "source_label": "Synthetic demo building record", "source_files": ["data/buildings.json"], "source_type": "synthetic", "is_demo": true
+  },
+  {
+    "id": "demo-bld-008-overview", "building_id": "BLD-DEMO-008",
+    "title": "Heritage Clock Tower demo overview",
+    "content": "Fictional demonstration property Heritage Clock Tower in a fictional civic square. A masonry clock tower with stairs and a clock chamber. This is synthetic information, not a verified survey or engineering assessment.",
+    "source_label": "Synthetic demo building record", "source_files": ["data/buildings.json"], "source_type": "synthetic", "is_demo": true
+  },
+  {
+    "id": "demo-bld-009-overview", "building_id": "BLD-DEMO-009",
+    "title": "Garden Conservatory demo overview",
+    "content": "Fictional demonstration property Garden Conservatory in a fictional garden district. A conservatory with a glazed roof and stone base. This is synthetic information, not a verified survey or engineering assessment.",
+    "source_label": "Synthetic demo building record", "source_files": ["data/buildings.json"], "source_type": "synthetic", "is_demo": true
+  },
+  {
+    "id": "demo-bld-010-overview", "building_id": "BLD-DEMO-010",
+    "title": "Old Schoolhouse demo overview",
+    "content": "Fictional demonstration property Old Schoolhouse in a fictional village centre. A schoolhouse with classrooms and a covered corridor. This is synthetic information, not a verified survey or engineering assessment.",
+    "source_label": "Synthetic demo building record", "source_files": ["data/buildings.json"], "source_type": "synthetic", "is_demo": true
+  },
+  {
+    "id": "demo-bld-011-overview", "building_id": "BLD-DEMO-011",
+    "title": "Craft Guild Hall demo overview",
+    "content": "Fictional demonstration property Craft Guild Hall in a fictional artisan quarter. A guild hall with a workshop and timber roof. This is synthetic information, not a verified survey or engineering assessment.",
+    "source_label": "Synthetic demo building record", "source_files": ["data/buildings.json"], "source_type": "synthetic", "is_demo": true
+  },
+  {
+    "id": "demo-bld-012-overview", "building_id": "BLD-DEMO-012",
+    "title": "Canal Rest House demo overview",
+    "content": "Fictional demonstration property Canal Rest House in a fictional canal district. A rest house with a courtyard and masonry boundary wall. This is synthetic information, not a verified survey or engineering assessment.",
+    "source_label": "Synthetic demo building record", "source_files": ["data/buildings.json"], "source_type": "synthetic", "is_demo": true
+  },
+  {
+    "id": "demo-bld-013-overview", "building_id": "BLD-DEMO-013",
+    "title": "Station Waiting Hall demo overview",
+    "content": "Fictional demonstration property Station Waiting Hall in a fictional railway district. A waiting hall with a ticket porch and iron roof trusses. This is synthetic information, not a verified survey or engineering assessment.",
+    "source_label": "Synthetic demo building record", "source_files": ["data/buildings.json"], "source_type": "synthetic", "is_demo": true
+  }
+]
